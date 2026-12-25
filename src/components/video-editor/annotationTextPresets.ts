@@ -1,16 +1,8 @@
 import type { AnnotationMotion, MotionKey } from "./annotationMotion";
-import type { AnnotationTextStyle } from "./types";
 
 export type TextPresetId = "slide" | "pop" | "typing";
 
 export const TEXT_PRESET_IDS: TextPresetId[] = ["slide", "pop", "typing"];
-
-/** White text on a dark box, shared by every preset. */
-export const TEXT_PRESET_STYLE: Partial<AnnotationTextStyle> = {
-	color: "#FFFFFF",
-	backgroundColor: "rgba(17, 17, 17, 0.88)",
-	fontWeight: "bold",
-};
 
 const key = (atMs: number, changes: Partial<MotionKey> = {}): MotionKey => ({
 	atMs,

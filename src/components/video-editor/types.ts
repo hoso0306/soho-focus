@@ -247,6 +247,7 @@ export function normalizeCursorPerButtonClickEffects(
 }
 
 export type EditorEffectSection =
+	| "annotate"
 	| "scene"
 	| "cursor"
 	| "captions"
@@ -635,6 +636,8 @@ export interface AnnotationTextStyle {
 	textDecoration: "none" | "underline";
 	textAlign: "left" | "center" | "right";
 	borderRadius: number;
+	/** Decorated text box. Plain text and per-line backgrounds leave this unset. */
+	variant?: "bubble" | "glass" | "neon" | "step";
 }
 
 function getDefaultAnnotationFontFamily() {

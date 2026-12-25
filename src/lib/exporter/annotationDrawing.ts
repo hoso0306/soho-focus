@@ -3,6 +3,7 @@ import { splitTypedText } from "@/components/video-editor/annotationTextPresets"
 
 import { type AnnotationRegion, type ArrowDirection } from "@/components/video-editor/types";
 import { drawSquircleOnCanvas, SQUIRCLE_RADIUS_SCALE } from "@/lib/geometry/squircle";
+import { drawTextVariant } from "./annotationTextVariants";
 
 const ARROW_PATHS: Record<ArrowDirection, string[]> = {
 	up: ["M 50 20 L 50 80", "M 50 20 L 35 35", "M 50 20 L 65 35"],
@@ -108,7 +109,9 @@ export function getAnnotationTextLayout(
 	const font = `${style.fontStyle === "italic" ? "italic" : "normal"} ${style.fontWeight === "bold" ? "bold" : "normal"} ${scaledFontSize}px ${style.fontFamily}`;
 	ctx.font = font;
 	const containerPadding = 8 * scaleFactor;
-	const availableWidth = Math.max(1, width - containerPadding * 2 - scaledFontSize * 0.4);
+	// Decorated boxes need room for their own padding inside the region.
+	const inset = scaledFontSize * (style.variant ? 1.3 : 0.4);
+	const availableWidth = Math.max(1, width - containerPadding * 2 - inset);
 	const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 	const rawLines = annotation.content.split("\n");
 	const lines: string[] = [];
@@ -188,6 +191,20 @@ export function renderText(
 	}
 
 	const startY = y + layout.startY;
+
+	if (style.variant) {
+		drawTextVariant(
+			ctx,
+			style,
+			lines,
+			x + width / 2,
+			y + layout.startY + ((lines.length - 1) * lineHeight) / 2,
+			scaledFontSize,
+			chars,
+		);
+		ctx.restore();
+		return;
+	}
 
 	let remaining = chars;
 

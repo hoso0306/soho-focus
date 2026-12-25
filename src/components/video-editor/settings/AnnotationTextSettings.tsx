@@ -22,7 +22,6 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { AddCustomFontDialog } from "@/components/video-editor/AddCustomFontDialog";
 import {
 	activeTextPreset,
-	TEXT_PRESET_STYLE,
 	type TextPresetId,
 	textPresetMotion,
 } from "@/components/video-editor/annotationTextPresets";
@@ -92,7 +91,6 @@ export function AnnotationTextSettings({
 								onMotionChange(undefined);
 								return;
 							}
-							onStyleChange(TEXT_PRESET_STYLE);
 							onMotionChange(textPresetMotion(value as TextPresetId));
 						}}
 						className="grid grid-cols-2 gap-1.5"

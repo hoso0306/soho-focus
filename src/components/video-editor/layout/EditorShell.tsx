@@ -12,6 +12,7 @@ import { Toaster } from "@/components/ui/toast";
 import type { useI18n } from "@/contexts/I18nContext";
 import { getStartupView } from "@/lib/startupView";
 import { RECORDING_DRAG_TYPE } from "@/types/recordingLibrary";
+import type { AnnotationInsert } from "../annotationGalleryItems";
 import { getProjectShareRevision } from "../cloud/projectShareLinks";
 import { DashboardSettingsContext } from "../dashboard/DashboardSettings";
 import { HomeLoadingSkeleton } from "../dashboard/HomeLoadingSkeleton";
@@ -36,7 +37,12 @@ import type { useEditorUiState } from "../state/useEditorUiState";
 import type { useProjectState } from "../state/useProjectState";
 import type { useTimelineState } from "../state/useTimelineState";
 import { AutoZoomNudgeContext, useAutoZoomNudge } from "../timeline/useAutoZoomNudge";
-import type { EditorEffectSection } from "../types";
+import {
+	type AnnotationType,
+	DEFAULT_ANNOTATION_POSITION,
+	DEFAULT_ANNOTATION_SIZE,
+	type EditorEffectSection,
+} from "../types";
 import { AppSettingsDialog } from "./AppSettingsDialog";
 import { EditorDialogs } from "./EditorDialogs";
 import { EditorHeader } from "./EditorHeader";
@@ -262,6 +268,27 @@ export function EditorShell(props: Props) {
 		timeline.setSelectedAudioId(null);
 		timeline.setSelectedCaptionId(null);
 		ui.setActiveEffectSection(section);
+	};
+	const addAnnotationFromGallery = (type: AnnotationType, insert: AnnotationInsert) => {
+		ui.videoPlaybackRef.current?.pause();
+		ui.setIsPlaying(false);
+		const regions = timeline.annotationRegions;
+		const isStep = insert.style?.variant === "step";
+		const placement = ui.videoPlaybackRef.current?.getAnnotationPlacement?.();
+		// The timeline forwards this object to the new region, style and text included.
+		const region = {
+			position: placement?.position ?? DEFAULT_ANNOTATION_POSITION,
+			size: placement?.size ?? DEFAULT_ANNOTATION_SIZE,
+			...insert,
+			...(isStep && {
+				content: String(regions.filter((r) => r.style.variant === "step").length + 1),
+			}),
+		};
+		ui.timelineRef.current?.addAnnotation(
+			regions.reduce((next, r) => Math.max(next, (r.trackIndex ?? 0) + 1), 0),
+			type,
+			region,
+		);
 	};
 	const wasImporting = useRef(false);
 	useEffect(() => {
@@ -595,6 +622,8 @@ export function EditorShell(props: Props) {
 						<div className="editor-workspace relative z-10 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_auto] grid-rows-[minmax(0,1fr)_auto] pt-3">
 							<EditorSidebar
 								presets={presets}
+								canAnnotate={Boolean(project.videoPath) && ui.isPreviewReady}
+								onAddAnnotation={addAnnotationFromGallery}
 								panelContent={
 									library.open ? (
 										<RecordingLibraryPanel

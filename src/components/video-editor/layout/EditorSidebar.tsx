@@ -1,11 +1,12 @@
 import { Button, Card, Label, Separator, Switch, ToggleButton, Tooltip } from "@heroui/react";
 import type { ComponentProps, ReactNode } from "react";
 import { memo, useMemo, useRef, useState } from "react";
-import { Camera, ClosedCaptioning, Cursor, FrameCorners, Gear } from "@/components/ui/icons";
+import { Camera, ClosedCaptioning, Cursor, FrameCorners, Gear, TextT } from "@/components/ui/icons";
 import { SlidingHighlightGroup } from "@/components/ui/sliding-highlight";
 import { SlidingToggleButtonGroup } from "@/components/ui/toggle-group";
 import type { useI18n } from "@/contexts/I18nContext";
 import { useI18n as useUiLocale } from "@/contexts/I18nContext";
+import { AnnotationGallery } from "../AnnotationGallery";
 import ExtensionManager from "../ExtensionManager";
 import type { useVideoEditorPresets } from "../presets/useVideoEditorPresets";
 import { SettingsPanel } from "../SettingsPanel";
@@ -61,6 +62,8 @@ type Props = {
 	setActiveSection: (section: EditorEffectSection) => void;
 	onOpenSettings: () => void;
 	settingsPanelProps: ComponentProps<typeof SettingsPanel>;
+	canAnnotate: boolean;
+	onAddAnnotation: ComponentProps<typeof AnnotationGallery>["onAdd"];
 };
 
 export function EditorSidebar({
@@ -71,6 +74,8 @@ export function EditorSidebar({
 	settingsPanelProps,
 	panelContent,
 	presets,
+	canAnnotate,
+	onAddAnnotation,
 }: Props) {
 	const { t: uiText } = useUiLocale();
 	const [advancedSections, setAdvancedSections] = useState<Record<string, boolean>>({});
@@ -90,6 +95,11 @@ export function EditorSidebar({
 				label: t("settings.sections.scene", "Scene"),
 				icon: FrameCorners,
 			},
+			{
+				id: "annotate" as const,
+				label: uiText("editing.annotate", "Annotate"),
+				icon: TextT,
+			},
 			{ id: "cursor" as const, label: t("settings.sections.cursor", "Cursor"), icon: Cursor },
 			{ id: "webcam" as const, label: t("settings.sections.webcam", "Webcam"), icon: Camera },
 			{
@@ -98,7 +108,7 @@ export function EditorSidebar({
 				icon: ClosedCaptioning,
 			},
 		],
-		[t],
+		[t, uiText],
 	);
 	return (
 		<div className="col-start-2 row-start-1 flex min-h-0 pr-3">
@@ -123,6 +133,10 @@ export function EditorSidebar({
 						<IconRailTooltip key={section.id} label={section.label}>
 							<ToggleButton
 								id={section.id}
+								// Pressing it again leaves the selected item and shows the gallery.
+								onPress={() =>
+									section.id === "annotate" && setActiveSection(section.id)
+								}
 								variant="ghost"
 								isIconOnly
 								aria-label={section.label}
@@ -205,6 +219,12 @@ export function EditorSidebar({
 							</header>
 							{activeSection === "extensions" ? (
 								<ExtensionManager />
+							) : activeSection === "annotate" &&
+								!settingsPanelProps.selectedAnnotationId ? (
+								<AnnotationGallery
+									disabled={!canAnnotate}
+									onAdd={onAddAnnotation}
+								/>
 							) : (
 								<InspectorPanel {...settingsPanelProps} advanced={advanced} />
 							)}

@@ -218,5 +218,14 @@
 	"textPresetSlide": "Slide in",
 	"textPresetPop": "Pop",
 	"textPresetTyping": "Typewriter",
-	"textPresetSpeed": "Effect speed"
+	"textPresetSpeed": "Effect speed",
+	"annotate": "Annotate",
+	"galleryText": "Text",
+	"galleryShape": "Shapes and masks",
+	"textStylePlain": "Plain",
+	"textStyleBox": "Dark box",
+	"textStyleBubble": "Bubble",
+	"textStyleGlass": "Glass",
+	"textStyleNeon": "Neon",
+	"textStyleStep": "Step number"
 }

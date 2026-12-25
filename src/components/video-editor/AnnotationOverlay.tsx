@@ -1,6 +1,7 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Rnd } from "react-rnd";
 import { useScopedT } from "@/contexts/I18nContext";
+import { renderText } from "@/lib/exporter/annotationDrawing";
 import { getSquircleCssRadius } from "@/lib/geometry/squircle";
 import { cn } from "@/lib/utils";
 import { getArrowComponent } from "./ArrowSvgs";
@@ -44,6 +45,35 @@ function resizeHandle(corner: string) {
 			className="block size-2.5 rounded-full border-2 border-accent bg-white shadow-sm pointer-events-auto"
 		/>
 	);
+}
+
+/** Variants are painted by the export routine, so preview and video always match. */
+function VariantText({
+	annotation,
+	width,
+	height,
+	scale,
+	chars,
+}: {
+	annotation: AnnotationRegion;
+	width: number;
+	height: number;
+	scale: number;
+	chars?: number;
+}) {
+	const ref = useRef<HTMLCanvasElement>(null);
+	useEffect(() => {
+		const canvas = ref.current;
+		const ctx = canvas?.getContext("2d");
+		if (!canvas || !ctx) return;
+		// Extra resolution keeps the text sharp while it pops above full size.
+		const density = (window.devicePixelRatio || 1) * 1.25;
+		canvas.width = Math.max(1, Math.ceil(width * density));
+		canvas.height = Math.max(1, Math.ceil(height * density));
+		ctx.scale(density, density);
+		renderText(ctx, annotation, 0, 0, width, height, scale, chars);
+	});
+	return <canvas ref={ref} data-annotation-text style={{ width, height }} />;
 }
 
 /** Hidden letters keep their space, so the box does not grow while typing. */
@@ -146,6 +176,17 @@ export function AnnotationOverlay({
 	const renderContent = () => {
 		switch (annotation.type) {
 			case "text":
+				if (annotation.style.variant && !isEditing) {
+					return (
+						<VariantText
+							annotation={annotation}
+							width={width}
+							height={height}
+							scale={sizeScale}
+							chars={pose?.chars}
+						/>
+					);
+				}
 				return (
 					<div
 						className="w-full min-h-full flex items-center"
