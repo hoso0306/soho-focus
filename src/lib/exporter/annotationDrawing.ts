@@ -1,3 +1,4 @@
+import { splitTypedText } from "@/components/video-editor/annotationTextPresets";
 /// <reference lib="es2022.intl" />
 
 import { type AnnotationRegion, type ArrowDirection } from "@/components/video-editor/types";
@@ -159,6 +160,8 @@ export function renderText(
 	width: number,
 	height: number,
 	scaleFactor: number,
+	/** Typewriter effect: how many characters are visible. Omit to draw all. */
+	chars?: number,
 ) {
 	const style = annotation.style;
 
@@ -185,6 +188,8 @@ export function renderText(
 	}
 
 	const startY = y + layout.startY;
+
+	let remaining = chars;
 
 	lines.forEach((line, index) => {
 		const currentY = startY + index * lineHeight;
@@ -220,7 +225,20 @@ export function renderText(
 		}
 
 		ctx.fillStyle = style.color;
-		ctx.fillText(line, textX, currentY);
+		if (remaining === undefined) {
+			ctx.fillText(line, textX, currentY);
+		} else {
+			// Anchor on the full line so typed characters do not shift as more appear.
+			const [typed, hidden] = splitTypedText(line, remaining);
+			remaining -= Array.from(new Intl.Segmenter().segment(line)).length;
+			const fullWidth = ctx.measureText(line).width;
+			const align = ctx.textAlign;
+			const offset = align === "center" ? fullWidth / 2 : align === "right" ? fullWidth : 0;
+			ctx.textAlign = "left";
+			ctx.fillText(typed, textX - offset, currentY);
+			ctx.textAlign = align;
+			remaining = hidden ? 0 : Math.max(0, remaining);
+		}
 
 		if (style.textDecoration === "underline") {
 			const metrics = ctx.measureText(line);

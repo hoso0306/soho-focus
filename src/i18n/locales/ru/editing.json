@@ -212,5 +212,10 @@
 	"captionStyleSeeMore": "Показать больше стилей",
 	"captionStyleShowFewer": "Свернуть список стилей",
 	"solidMask": "Заливка",
-	"maskColor": "Цвет маски"
+	"maskColor": "Цвет маски",
+	"textPresets": "Text presets",
+	"textPresetNone": "No effect",
+	"textPresetSlide": "Slide in",
+	"textPresetPop": "Pop",
+	"textPresetTyping": "Typewriter"
 }

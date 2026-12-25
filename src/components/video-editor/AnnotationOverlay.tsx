@@ -12,6 +12,7 @@ import {
 	type SceneTransform,
 } from "./annotations/geometry";
 import { isOpaqueHexColor } from "./annotations/mask";
+import { splitTypedText } from "./annotationTextPresets";
 import { type AnnotationRegion, BASE_PREVIEW_WIDTH, BLUR_ANNOTATION_STRENGTH } from "./types";
 
 interface AnnotationOverlayProps {
@@ -42,6 +43,17 @@ function resizeHandle(corner: string) {
 			data-annotation-resize={corner}
 			className="block size-2.5 rounded-full border-2 border-accent bg-white shadow-sm pointer-events-auto"
 		/>
+	);
+}
+
+/** Hidden letters keep their space, so the box does not grow while typing. */
+function TypedText({ text, chars }: { text: string; chars: number }) {
+	const [typed, hidden] = splitTypedText(text, chars);
+	return (
+		<>
+			{typed}
+			<span style={{ visibility: "hidden" }}>{hidden}</span>
+		</>
 	);
 }
 
@@ -193,7 +205,11 @@ export function AnnotationOverlay({
 							/>
 						) : (
 							<span data-annotation-text style={{ ...textStyle, maxWidth: "100%" }}>
-								{annotation.content}
+								{pose?.chars === undefined ? (
+									annotation.content
+								) : (
+									<TypedText text={annotation.content} chars={pose.chars} />
+								)}
 							</span>
 						)}
 					</div>

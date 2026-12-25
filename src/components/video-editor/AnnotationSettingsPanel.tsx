@@ -26,6 +26,7 @@ interface AnnotationSettingsPanelProps {
 	onContentChange: (content: string) => void;
 	onTypeChange: (type: AnnotationType) => void;
 	onStyleChange: (style: Partial<AnnotationRegion["style"]>) => void;
+	onMotionChange?: (motion: AnnotationRegion["motion"]) => void;
 	onFigureDataChange?: (figureData: FigureData) => void;
 	onBlurIntensityChange?: (intensity: number) => void;
 	onBlurModeChange?: (mode: BlurMode) => void;
@@ -52,6 +53,7 @@ export function AnnotationSettingsPanel({
 	onContentChange,
 	onTypeChange,
 	onStyleChange,
+	onMotionChange,
 	onFigureDataChange,
 	onBlurIntensityChange,
 	onBlurModeChange,
@@ -181,6 +183,7 @@ export function AnnotationSettingsPanel({
 								annotation={annotation}
 								onContentChange={onContentChange}
 								onStyleChange={onStyleChange}
+								onMotionChange={onMotionChange}
 								customFonts={customFonts}
 								fontFamilies={fontFamilies}
 								colorPalette={colorPalette}

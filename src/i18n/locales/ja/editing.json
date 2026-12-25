@@ -174,5 +174,10 @@
 	"captionStyleClassic": "クラシック",
 	"captionStyleReveal": "リビール",
 	"captionStyleSeeMore": "スタイルをもっと見る",
-	"captionStyleShowFewer": "スタイルの表示を減らす"
+	"captionStyleShowFewer": "スタイルの表示を減らす",
+	"textPresets": "Text presets",
+	"textPresetNone": "No effect",
+	"textPresetSlide": "Slide in",
+	"textPresetPop": "Pop",
+	"textPresetTyping": "Typewriter"
 }

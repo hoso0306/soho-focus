@@ -1,3 +1,4 @@
+import { ChoiceGroup, ChoiceItem } from "@/components/ui/choice-group";
 import { ColorControl } from "@/components/ui/color-picker";
 import {
 	AlignCenterHorizontal as AlignCenter,
@@ -18,6 +19,12 @@ import {
 } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { AddCustomFontDialog } from "@/components/video-editor/AddCustomFontDialog";
+import {
+	activeTextPreset,
+	TEXT_PRESET_STYLE,
+	type TextPresetId,
+	textPresetMotion,
+} from "@/components/video-editor/annotationTextPresets";
 import type { AnnotationRegion } from "@/components/video-editor/types";
 import { useScopedT } from "@/contexts/I18nContext";
 import { type CustomFont } from "@/lib/customFonts";
@@ -28,6 +35,7 @@ type Props = {
 	annotation: AnnotationRegion;
 	onContentChange: (content: string) => void;
 	onStyleChange: (style: Partial<AnnotationRegion["style"]>) => void;
+	onMotionChange?: (motion: AnnotationRegion["motion"]) => void;
 	customFonts: CustomFont[];
 	fontFamilies: { value: string; label: string }[];
 	onFontAdded: (font: CustomFont) => void;
@@ -37,6 +45,7 @@ export function AnnotationTextSettings({
 	annotation,
 	onContentChange,
 	onStyleChange,
+	onMotionChange,
 	customFonts,
 	fontFamilies,
 	onFontAdded,
@@ -68,6 +77,40 @@ export function AnnotationTextSettings({
 					className="w-full px-3 py-2 text-sm resize-none"
 				/>
 			</div>
+
+			{onMotionChange && (
+				<div>
+					<span className="text-sm font-medium text-foreground mb-2 block">
+						{te("textPresets", "Text presets")}
+					</span>
+					<ChoiceGroup
+						aria-label={te("textPresets", "Text presets")}
+						value={activeTextPreset(annotation.motion) ?? "none"}
+						onValueChange={(value) => {
+							if (value === "none") {
+								onMotionChange(undefined);
+								return;
+							}
+							onStyleChange(TEXT_PRESET_STYLE);
+							onMotionChange(textPresetMotion(value as TextPresetId));
+						}}
+						className="grid grid-cols-2 gap-1.5"
+					>
+						<ChoiceItem value="none" className="min-w-0 px-1 text-xs">
+							{te("textPresetNone", "No effect")}
+						</ChoiceItem>
+						<ChoiceItem value="slide" className="min-w-0 px-1 text-xs">
+							{te("textPresetSlide", "Slide in")}
+						</ChoiceItem>
+						<ChoiceItem value="pop" className="min-w-0 px-1 text-xs">
+							{te("textPresetPop", "Pop")}
+						</ChoiceItem>
+						<ChoiceItem value="typing" className="min-w-0 px-1 text-xs">
+							{te("textPresetTyping", "Typewriter")}
+						</ChoiceItem>
+					</ChoiceGroup>
+				</div>
+			)}
 
 			{/* Styling Controls */}
 			<div className="space-y-4">

@@ -174,5 +174,10 @@
 	"captionStyleClassic": "Klasik",
 	"captionStyleReveal": "Açığa Çıkarma",
 	"captionStyleSeeMore": "Daha fazla stil gör",
-	"captionStyleShowFewer": "Daha az stil göster"
+	"captionStyleShowFewer": "Daha az stil göster",
+	"textPresets": "Text presets",
+	"textPresetNone": "No effect",
+	"textPresetSlide": "Slide in",
+	"textPresetPop": "Pop",
+	"textPresetTyping": "Typewriter"
 }

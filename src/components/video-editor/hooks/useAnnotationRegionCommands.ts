@@ -90,6 +90,8 @@ export function useAnnotationRegionCommands({
 				edit(id, { op: "type", type, placeholder }),
 			handleAnnotationStyleChange: (id: string, style: Partial<AnnotationRegion["style"]>) =>
 				edit(id, { op: "style", style }),
+			handleAnnotationMotionChange: (id: string, motion: AnnotationRegion["motion"]) =>
+				edit(id, { op: "motion", motion }),
 			handleAnnotationFigureDataChange: (id: string, data: FigureData) =>
 				edit(id, { op: "figure", data }),
 			handleAnnotationBlurIntensityChange: (id: string, blurIntensity: number) =>

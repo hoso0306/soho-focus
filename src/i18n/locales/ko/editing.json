@@ -174,5 +174,10 @@
 	"captionStyleClassic": "클래식",
 	"captionStyleReveal": "리빌",
 	"captionStyleSeeMore": "스타일 더 보기",
-	"captionStyleShowFewer": "스타일 접기"
+	"captionStyleShowFewer": "스타일 접기",
+	"textPresets": "Text presets",
+	"textPresetNone": "No effect",
+	"textPresetSlide": "Slide in",
+	"textPresetPop": "Pop",
+	"textPresetTyping": "Typewriter"
 }

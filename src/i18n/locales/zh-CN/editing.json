@@ -174,5 +174,10 @@
 	"captionStyleClassic": "经典",
 	"captionStyleReveal": "逐词显现",
 	"captionStyleSeeMore": "查看更多样式",
-	"captionStyleShowFewer": "显示更少样式"
+	"captionStyleShowFewer": "显示更少样式",
+	"textPresets": "Text presets",
+	"textPresetNone": "No effect",
+	"textPresetSlide": "Slide in",
+	"textPresetPop": "Pop",
+	"textPresetTyping": "Typewriter"
 }

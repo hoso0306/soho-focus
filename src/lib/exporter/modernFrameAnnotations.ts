@@ -7,6 +7,7 @@ import {
 	isAnnotationActiveAtTime,
 } from "@/components/video-editor/annotations/scene";
 import { BASE_PREVIEW_WIDTH } from "@/components/video-editor/types";
+import { renderText } from "./annotationDrawing";
 import {
 	type AnnotationRenderAssets,
 	renderAnnotations,
@@ -169,7 +170,7 @@ export class FrameAnnotations {
 			sprite.position.set(x, y);
 			sprite.visible = false;
 			this.context.scene.annotationContainer.addChild(sprite);
-			this.annotationSprites.push({ annotation, sprite, texture });
+			this.annotationSprites.push({ annotation, sprite, texture, canvas, width, height });
 		}
 	}
 
@@ -182,11 +183,15 @@ export class FrameAnnotations {
 			crop: mask?.sourceCrop,
 			clips: this.context.config.clipRegions,
 		};
-		for (const { sprite, annotation } of this.annotationSprites) {
+		for (const entry of this.annotationSprites) {
+			const { sprite, annotation } = entry;
 			sprite.visible = isAnnotationActiveAtTime(annotation, currentTimeMs);
 			if (!sprite.visible || !mask) continue;
 			const pose = annotationPose(annotation, frame);
 			if (!pose) continue;
+			if (annotation.type === "text" && pose.chars !== entry.chars) {
+				this.redrawTypedText(entry, pose.chars);
+			}
 			sprite.alpha = pose.opacity;
 			sprite.angle = pose.rotation;
 			sprite.scale.set(pose.scale);
@@ -197,6 +202,25 @@ export class FrameAnnotations {
 			sprite.pivot.set(px, py);
 			sprite.position.set(rect.x + px, rect.y + py);
 		}
+	}
+
+	/** Typewriter text changes between frames, so repaint its texture in place. */
+	private redrawTypedText(entry: AnnotationSpriteEntry, chars: number | undefined): void {
+		const ctx = entry.canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.clearRect(0, 0, entry.canvas.width, entry.canvas.height);
+		renderText(
+			ctx,
+			entry.annotation,
+			0,
+			0,
+			Math.max(1, Math.ceil(entry.width)),
+			Math.max(1, Math.ceil(entry.height)),
+			this.annotationScaleFactor,
+			chars,
+		);
+		entry.texture.source.update();
+		entry.chars = chars;
 	}
 
 	async renderOutput(timeMs: number, cursorTimeMs = timeMs): Promise<void> {

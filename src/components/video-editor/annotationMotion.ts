@@ -27,13 +27,16 @@ export interface AnnotationMotion {
 	keys: MotionKey[];
 	offsetMs?: number;
 	playbackRate?: number;
+	/** Typewriter effect: milliseconds per revealed character. */
+	typeMs?: number;
 }
 const between = (v: unknown, min: number, max: number) =>
 	typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
 // Projects are untrusted. Keep only finite numeric transforms and bounded key counts.
 export function normalizeAnnotationMotion(value: unknown): AnnotationMotion | undefined {
 	if (!value || typeof value !== "object") return;
-	const { anchor, trigger, easing, keys, offsetMs, playbackRate } = value as AnnotationMotion;
+	const { anchor, trigger, easing, keys, offsetMs, playbackRate, typeMs } =
+		value as AnnotationMotion;
 	if (
 		(anchor !== "overlay" && anchor !== "cursor") ||
 		(trigger !== "start" && trigger !== "press") ||
@@ -68,6 +71,7 @@ export function normalizeAnnotationMotion(value: unknown): AnnotationMotion | un
 		trigger,
 		easing,
 		keys: result,
+		...(between(typeMs, 10, 1000) && { typeMs }),
 		...(trigger === "start" && between(offsetMs, 0, 86400000) && { offsetMs }),
 		...(trigger === "start" &&
 			between(playbackRate, Number.MIN_VALUE, 1e6) && { playbackRate }),
@@ -101,7 +105,14 @@ export function resolveAnnotationMotion(
 	crop?: CropRegion,
 	clips?: ClipRegion[],
 ) {
-	const base = { ...a.position, opacity: 1, scale: 1, rotation: 0 };
+	const base: {
+		x: number;
+		y: number;
+		opacity: number;
+		scale: number;
+		rotation: number;
+		chars?: number;
+	} = { ...a.position, opacity: 1, scale: 1, rotation: 0 };
 	const m = a.motion;
 	if (!m || a.type === "blur") return base;
 	let elapsed = timeMs - a.startMs;
@@ -143,6 +154,7 @@ export function resolveAnnotationMotion(
 		opacity: mix(left.opacity, right.opacity),
 		scale: mix(left.scale, right.scale),
 		rotation: mix(left.rotation, right.rotation),
+		...(m.typeMs && { chars: Math.max(0, Math.floor(elapsed / m.typeMs)) }),
 	};
 }
 

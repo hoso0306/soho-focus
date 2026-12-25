@@ -174,5 +174,10 @@
 	"captionStyleClassic": "Klassisch",
 	"captionStyleReveal": "Einblenden",
 	"captionStyleSeeMore": "Mehr Stile anzeigen",
-	"captionStyleShowFewer": "Weniger Stile anzeigen"
+	"captionStyleShowFewer": "Weniger Stile anzeigen",
+	"textPresets": "Text presets",
+	"textPresetNone": "No effect",
+	"textPresetSlide": "Slide in",
+	"textPresetPop": "Pop",
+	"textPresetTyping": "Typewriter"
 }

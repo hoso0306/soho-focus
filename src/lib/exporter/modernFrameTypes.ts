@@ -148,6 +148,10 @@ export interface AnnotationSpriteEntry {
 	annotation: AnnotationRegion;
 	sprite: Sprite;
 	texture: Texture;
+	canvas: HTMLCanvasElement;
+	width: number;
+	height: number;
+	chars?: number;
 }
 
 export interface ExportCompositeCanvasState {

@@ -202,7 +202,16 @@ export async function renderAnnotations(
 		try {
 			switch (annotation.type) {
 				case "text":
-					renderText(ctx, annotation, x, y, width, height, effectiveScaleFactor);
+					renderText(
+						ctx,
+						annotation,
+						x,
+						y,
+						width,
+						height,
+						effectiveScaleFactor,
+						pose?.chars,
+					);
 					break;
 
 				case "image":
