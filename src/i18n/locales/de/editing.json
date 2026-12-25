@@ -179,5 +179,6 @@
 	"textPresetNone": "No effect",
 	"textPresetSlide": "Slide in",
 	"textPresetPop": "Pop",
-	"textPresetTyping": "Typewriter"
+	"textPresetTyping": "Typewriter",
+	"textPresetSpeed": "Effect speed"
 }

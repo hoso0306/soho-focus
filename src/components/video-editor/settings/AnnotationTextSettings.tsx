@@ -17,6 +17,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { AddCustomFontDialog } from "@/components/video-editor/AddCustomFontDialog";
 import {
@@ -109,6 +110,25 @@ export function AnnotationTextSettings({
 							{te("textPresetTyping", "Typewriter")}
 						</ChoiceItem>
 					</ChoiceGroup>
+					{annotation.motion && activeTextPreset(annotation.motion) && (
+						<div className="mt-3">
+							<span className="text-sm font-medium text-foreground mb-2 block">
+								{te("textPresetSpeed", "Effect speed")}:{" "}
+								{Number((annotation.motion.playbackRate ?? 1).toFixed(2))}×
+							</span>
+							<Slider
+								aria-label={te("textPresetSpeed", "Effect speed")}
+								value={[annotation.motion.playbackRate ?? 1]}
+								onValueChange={([playbackRate]) =>
+									onMotionChange({ ...annotation.motion!, playbackRate })
+								}
+								min={0.5}
+								max={3}
+								step={0.25}
+								className="w-full"
+							/>
+						</div>
+					)}
 				</div>
 			)}
 

@@ -38,6 +38,11 @@ describe("text presets", () => {
 		expect(resolveAnnotationMotion(item, 1180).chars).toBe(3);
 	});
 
+	it("types twice as fast at 2x speed", () => {
+		const item = region({ ...textPresetMotion("typing"), playbackRate: 2 });
+		expect(resolveAnnotationMotion(item, 1180).chars).toBe(6);
+	});
+
 	it("keeps Vietnamese accented letters whole", () => {
 		expect(splitTypedText("Ti\u1ebfng".normalize("NFD"), 3)[0].normalize("NFC")).toBe(
 			"Ti\u1ebf",
