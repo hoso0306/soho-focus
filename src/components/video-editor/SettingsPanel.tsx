@@ -51,6 +51,7 @@ export function SettingsPanel(input: SettingsPanelProps) {
 		onAnnotationTypeChange,
 		onAnnotationStyleChange,
 		onAnnotationMotionChange,
+		onAnnotationApplyStyle,
 		onAnnotationFigureDataChange,
 		onAnnotationBlurIntensityChange,
 		onAnnotationBlurModeChange,
@@ -145,6 +146,11 @@ export function SettingsPanel(input: SettingsPanelProps) {
 				onMotionChange={
 					onAnnotationMotionChange
 						? (motion) => onAnnotationMotionChange(selectedAnnotation.id, motion)
+						: undefined
+				}
+				onApplyStyleToAll={
+					onAnnotationApplyStyle
+						? () => onAnnotationApplyStyle(selectedAnnotation.id)
 						: undefined
 				}
 				onFigureDataChange={

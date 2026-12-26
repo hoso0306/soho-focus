@@ -150,6 +150,7 @@ export interface SettingsPanelProps {
 	onAnnotationTypeChange?: (id: string, type: AnnotationType) => void;
 	onAnnotationStyleChange?: (id: string, style: Partial<AnnotationRegion["style"]>) => void;
 	onAnnotationMotionChange?: (id: string, motion: AnnotationRegion["motion"]) => void;
+	onAnnotationApplyStyle?: (id: string) => void;
 	onAnnotationFigureDataChange?: (id: string, figureData: FigureData) => void;
 	onAnnotationBlurIntensityChange?: (id: string, intensity: number) => void;
 	onAnnotationBlurModeChange?: (id: string, mode: BlurMode) => void;

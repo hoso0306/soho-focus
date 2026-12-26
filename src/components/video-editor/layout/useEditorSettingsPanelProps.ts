@@ -243,6 +243,7 @@ export function useEditorSettingsPanelProps(input: Input): ComponentProps<typeof
 		onAnnotationTypeChange: annotationCommands.handleAnnotationTypeChange,
 		onAnnotationStyleChange: annotationCommands.handleAnnotationStyleChange,
 		onAnnotationMotionChange: annotationCommands.handleAnnotationMotionChange,
+		onAnnotationApplyStyle: annotationCommands.handleApplyTextStyle,
 		onAnnotationFigureDataChange: annotationCommands.handleAnnotationFigureDataChange,
 		onAnnotationBlurIntensityChange: annotationCommands.handleAnnotationBlurIntensityChange,
 		onAnnotationBlurModeChange: annotationCommands.handleAnnotationBlurModeChange,

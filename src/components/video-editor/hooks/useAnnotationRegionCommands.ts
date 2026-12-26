@@ -93,6 +93,8 @@ export function useAnnotationRegionCommands({
 			handleAnnotationDelete: (id: string) => dispatchAnnotation({ op: "delete", id }),
 			handleClearMasks: () => dispatchAnnotation({ op: "clear-masks" }),
 			handlePackAnnotationRows: () => dispatchAnnotation({ op: "pack" }),
+			handleApplyTextStyle: (sourceId: string) =>
+				dispatchAnnotation({ op: "apply-style", sourceId }),
 			handleAnnotationContentChange: (
 				id: string,
 				content: string,

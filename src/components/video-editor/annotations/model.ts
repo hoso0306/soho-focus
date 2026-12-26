@@ -255,9 +255,36 @@ function editRegion(r: AnnotationRegion, edit: AnnotationEdit): AnnotationRegion
 	}
 }
 
+/** Copies one text look and motion to the other texts. Step badges only follow step badges. */
+function applyTextStyle(regions: AnnotationRegion[], sourceId: string): AnnotationRegion[] {
+	const source = regions.find((r) => r.id === sourceId);
+	if (source?.type !== "text") return regions;
+	const isStep = source.style.variant === "step";
+	let changed = false;
+	const next = regions.map((r) => {
+		if (r.id === sourceId || r.type !== "text" || (r.style.variant === "step") !== isStep)
+			return r;
+		changed = true;
+		// Optional keys the source lacks must be cleared, not kept from the target.
+		const style = editRegion(r, {
+			op: "style",
+			style: {
+				variant: undefined,
+				boxRadius: undefined,
+				boxOpacity: undefined,
+				fit: undefined,
+				...source.style,
+			},
+		});
+		return { ...style, motion: source.motion && { ...source.motion } };
+	});
+	return changed ? next : regions;
+}
+
 export type AnnotationCommand =
 	| { op: "insert"; regions: AnnotationRegion[] }
 	| { op: "pack" }
+	| { op: "apply-style"; sourceId: string }
 	| { op: "delete"; id: string }
 	| { op: "clear-masks" }
 	| { op: "edit"; id: string; edit: AnnotationEdit };
@@ -275,6 +302,7 @@ export function applyAnnotationCommand(
 		return [...regions, ...stackAnnotations(regions, command.regions)];
 	}
 	if (command.op === "pack") return packAnnotationRows(regions);
+	if (command.op === "apply-style") return applyTextStyle(regions, command.sourceId);
 	if (command.op === "clear-masks") {
 		const kept = regions.filter((r) => r.type !== "blur");
 		return kept.length === regions.length ? regions : kept;

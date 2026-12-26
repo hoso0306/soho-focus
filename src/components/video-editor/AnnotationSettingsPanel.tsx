@@ -12,6 +12,7 @@ import { getArrowComponent } from "./ArrowSvgs";
 import { isOpaqueHexColor } from "./annotations/mask";
 import { annotationTools } from "./annotationTools";
 import { AnnotationTextSettings } from "./settings/AnnotationTextSettings";
+import { TextPresetActions } from "./settings/TextPresetActions";
 import { useScrollFade } from "./settings/useScrollFade";
 import type {
 	AnnotationRegion,
@@ -32,6 +33,7 @@ interface AnnotationSettingsPanelProps {
 	onBlurModeChange?: (mode: BlurMode) => void;
 	onBlurColorChange?: (color: string) => void;
 	onDelete: () => void;
+	onApplyStyleToAll?: () => void;
 	onClearMasks?: () => void;
 }
 
@@ -59,6 +61,7 @@ export function AnnotationSettingsPanel({
 	onBlurModeChange,
 	onBlurColorChange,
 	onDelete,
+	onApplyStyleToAll,
 	onClearMasks,
 }: AnnotationSettingsPanelProps) {
 	const te = useScopedT("editing");
@@ -194,6 +197,13 @@ export function AnnotationSettingsPanel({
 									setCustomFonts(getCustomFonts());
 									onStyleChange({ fontFamily: font.fontFamily });
 								}}
+							/>
+						)}
+
+						{annotation.type === "text" && (
+							<TextPresetActions
+								annotation={annotation}
+								onApplyToAll={onApplyStyleToAll}
 							/>
 						)}
 

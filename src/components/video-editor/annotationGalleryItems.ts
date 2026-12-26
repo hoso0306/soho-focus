@@ -5,6 +5,7 @@ export type AnnotationInsert = {
 	style?: Partial<AnnotationTextStyle>;
 	size?: AnnotationSize;
 	content?: string;
+	motion?: import("./types").AnnotationRegion["motion"];
 };
 
 type TextStyleItem = {

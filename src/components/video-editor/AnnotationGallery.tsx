@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, BoundingBox } from "@/components/ui/icons";
 import { useScopedT } from "@/contexts/I18nContext";
 import { type AnnotationInsert, TEXT_STYLES } from "./annotationGalleryItems";
+import { deleteTextPreset, useTextPresets } from "./textPresetStore";
 import type { AnnotationType } from "./types";
 
 type Props = {
@@ -40,6 +41,7 @@ const SAMPLE: CSSProperties = { fontSize: 13, fontWeight: 700, padding: "3px 10p
 export function AnnotationGallery({ disabled, onAdd }: Props) {
 	const te = useScopedT("editing");
 	const t = useScopedT("editor");
+	const presets = useTextPresets();
 	return (
 		<div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 pb-6 custom-scrollbar">
 			<section className="space-y-2">
@@ -66,6 +68,53 @@ export function AnnotationGallery({ disabled, onAdd }: Props) {
 					))}
 				</div>
 			</section>
+			{presets.length > 0 && (
+				<section className="space-y-2">
+					<h3 className="text-sm font-medium">{te("galleryMine", "My styles")}</h3>
+					<div className="grid grid-cols-3 gap-2">
+						{presets.map((preset) => (
+							<div key={preset.id} className="group relative grid min-w-0">
+								<Tile
+									label={preset.name}
+									disabled={disabled}
+									onClick={() =>
+										onAdd("text", {
+											style: preset.style,
+											size: preset.size,
+											motion: preset.motion,
+											content:
+												preset.style.variant === "step"
+													? ""
+													: te("enterText", "Enter text..."),
+										})
+									}
+								>
+									<span
+										style={{
+											...SAMPLE,
+											color: preset.style.color,
+											background: preset.style.backgroundColor,
+											borderRadius: 6,
+											fontFamily: preset.style.fontFamily,
+										}}
+									>
+										Text
+									</span>
+								</Tile>
+								<button
+									type="button"
+									className="absolute end-1 top-1 hidden size-5 place-items-center rounded-full bg-background text-xs text-muted-foreground group-hover:grid"
+									aria-label={te("presetDelete", "Delete style")}
+									title={te("presetDelete", "Delete style")}
+									onClick={() => deleteTextPreset(preset.id)}
+								>
+									×
+								</button>
+							</div>
+						))}
+					</div>
+				</section>
+			)}
 			<section className="space-y-2">
 				<h3 className="text-sm font-medium">{te("galleryShape", "Shapes and masks")}</h3>
 				<div className="grid grid-cols-3 gap-2">

@@ -124,3 +124,28 @@ describe("timeline rows", () => {
 		expect(applyAnnotationCommand(packed, { op: "pack" })).toBe(packed);
 	});
 });
+
+describe("apply a text style to every text", () => {
+	const text = (id: string, color: string, variant?: "step" | "box") =>
+		createAnnotation({
+			id,
+			type: "text",
+			content: id,
+			startMs: 0,
+			endMs: 1000,
+			style: { ...createAnnotation({ id: "base" }).style, color, variant },
+		});
+
+	it("restyles other texts, keeps their words and leaves step badges alone", () => {
+		const regions = [
+			text("a", "#111111"),
+			text("b", "#222222", "box"),
+			text("s", "#333333", "step"),
+		];
+		const next = applyAnnotationCommand(regions, { op: "apply-style", sourceId: "a" });
+		expect(next[1].style.color).toBe("#111111");
+		expect(next[1].style.variant).toBeUndefined();
+		expect(next[1].content).toBe("b");
+		expect(next[2]).toBe(regions[2]);
+	});
+});
