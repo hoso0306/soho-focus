@@ -323,8 +323,8 @@ export function registerEditorAgent(
 		() => true,
 		() => {
 			dialog.showErrorBox(
-				"Recordly could not load agent permissions",
-				"Quit connected agent apps now. Older sessions may still have access to saved projects. Check access to the MCP settings folder and restart Recordly before reconnecting.",
+				"SOHO FOCUS could not load agent permissions",
+				"Quit connected agent apps now. Older sessions may still have access to saved projects. Check access to the MCP settings folder and restart SOHO FOCUS before reconnecting.",
 			);
 			return false;
 		},

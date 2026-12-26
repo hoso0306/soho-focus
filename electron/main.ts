@@ -361,7 +361,8 @@ async function forwardActivationLink(): Promise<boolean> {
 	if (
 		shouldForwardPlainLaunch({
 			platform: process.platform,
-			isPackaged: app.isPackaged,
+			// The local build runs unpackaged but is used like an installed app.
+			isPackaged: app.isPackaged || !process.env.VITE_DEV_SERVER_URL,
 			smokeExport: IS_SMOKE_EXPORT,
 		})
 	) {
