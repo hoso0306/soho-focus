@@ -39,8 +39,14 @@ jobs:
           npx electron-builder --mac --x64 --publish never -c.mac.identity=-
           codesign --verify --deep --strict "release/mac/SOHO FOCUS.app"
 
+      - name: Show installer size
+        run: ls -lh release/*.dmg
+
       - uses: actions/upload-artifact@v4
+        timeout-minutes: 30
         with:
+          # A DMG is already compressed; zipping it again only wastes time.
+          compression-level: 0
           name: SOHO-FOCUS-mac-intel
           path: release/SOHO-FOCUS-mac-x64.dmg
           if-no-files-found: error
