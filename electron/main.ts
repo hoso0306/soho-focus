@@ -76,6 +76,7 @@ import { shouldGrantDisplayCapture, shouldGrantMediaPermission } from "./permiss
 import { createReleaseVersionCatalog } from "./releaseVersions";
 import { ensurePackagedRendererServer, getPackagedRendererBaseUrl } from "./rendererServer";
 import { createSaveBeforeCloseController } from "./saveBeforeClose";
+import { showSplash } from "./splash";
 import { isTrustedRenderer } from "./trustedRenderer";
 import { getUpdatePresentation } from "./updatePresentation";
 import {
@@ -1583,6 +1584,7 @@ app.whenReady().then(async () => {
 	}
 
 	createWindow();
+	showSplash();
 	// Older builds may have trashed projects without knowing about their WebP cache.
 	// Keep disk maintenance off the Home critical path, even with multiple instances.
 	if (usesPrimaryInstanceSession())

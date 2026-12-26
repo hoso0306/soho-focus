@@ -1,7 +1,7 @@
 {
 	"app": {
-		"name": "Recordly",
-		"editorTitle": "Editor de Recordly",
+		"name": "SOHO FOCUS",
+		"editorTitle": "Editor de SOHO FOCUS",
 		"subtitle": "Grabación de pantalla y edición",
 		"language": "Idioma",
 		"manageRecordings": "Abrir carpeta de grabaciones"
@@ -38,8 +38,8 @@
 		"send": "Enviar comentarios",
 		"allowReply": "Responder a mis comentarios (comparte mi correo)",
 		"sentTitle": "Solicitud de soporte enviada",
-		"sentDescription": "Tu solicitud se ha registrado en Recordly.",
-		"replyConfirmation": "El equipo de soporte de Recordly puede responder al correo de tu cuenta.",
+		"sentDescription": "Tu solicitud se ha registrado en SOHO FOCUS.",
+		"replyConfirmation": "El equipo de soporte de SOHO FOCUS puede responder al correo de tu cuenta.",
 		"replyUnavailable": "No se pudo compartir tu correo electrónico.",
 		"signInRequired": "Inicia sesión para enviar comentarios.",
 		"openHome": "Abre Inicio para iniciar sesión.",
@@ -86,10 +86,10 @@
 		"preparing": "Preparando la actualización…",
 		"actionFailed": "No se pudo actualizar. Inténtalo de nuevo.",
 		"notification": "Actualización de la aplicación",
-		"backgroundProgress": "Descargando Recordly {{version}} en segundo plano · {{progress}}",
-		"ready": "Recordly {{version}} está listo para instalarse.",
+		"backgroundProgress": "Descargando SOHO FOCUS {{version}} en segundo plano · {{progress}}",
+		"ready": "SOHO FOCUS {{version}} está listo para instalarse.",
 		"failed": "No se pudo completar la actualización. Puedes intentarlo de nuevo.",
-		"available": "Recordly {{version}} está disponible.",
+		"available": "SOHO FOCUS {{version}} está disponible.",
 		"saveFirst": "Guarda tu trabajo y reinicia cuando quieras.",
 		"later": "Más tarde",
 		"downloadingButton": "Descargando · {{progress}}"

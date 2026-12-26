@@ -1,7 +1,7 @@
 {
 	"app": {
-		"name": "Recordly",
-		"editorTitle": "Recordly Editor",
+		"name": "SOHO FOCUS",
+		"editorTitle": "SOHO FOCUS Editor",
 		"subtitle": "Screen recording and editing",
 		"language": "Language",
 		"manageRecordings": "Open recordings folder"
@@ -38,8 +38,8 @@
 		"send": "Send feedback",
 		"allowReply": "Reply to my feedback (shares email)",
 		"sentTitle": "Support request sent",
-		"sentDescription": "Your ticket has been logged for Recordly.",
-		"replyConfirmation": "Recordly support can reply to your account email.",
+		"sentDescription": "Your ticket has been logged for SOHO FOCUS.",
+		"replyConfirmation": "SOHO FOCUS support can reply to your account email.",
 		"replyUnavailable": "Your email couldn't be shared.",
 		"signInRequired": "Sign in to send feedback.",
 		"openHome": "Open Home to sign in.",
@@ -86,10 +86,10 @@
 		"preparing": "Preparing update…",
 		"actionFailed": "Could not update. Try again.",
 		"notification": "App update",
-		"backgroundProgress": "Downloading Recordly {{version}} in the background · {{progress}}",
-		"ready": "Recordly {{version}} is ready to install.",
+		"backgroundProgress": "Downloading SOHO FOCUS {{version}} in the background · {{progress}}",
+		"ready": "SOHO FOCUS {{version}} is ready to install.",
 		"failed": "The update could not finish. You can try again.",
-		"available": "Recordly {{version}} is available.",
+		"available": "SOHO FOCUS {{version}} is available.",
 		"saveFirst": "Save your work, then restart when you’re ready.",
 		"later": "Later",
 		"downloadingButton": "Downloading · {{progress}}"

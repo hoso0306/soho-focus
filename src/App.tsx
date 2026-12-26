@@ -160,10 +160,10 @@ export default function App() {
 	useEffect(() => {
 		document.title =
 			windowType === "onboarding"
-				? t("onboarding.welcomeLabel", "Welcome to Recordly")
+				? t("onboarding.welcomeLabel", "Welcome to SOHO FOCUS")
 				: windowType === "editor"
-					? t("app.editorTitle", "Recordly Editor")
-					: t("app.name", "Recordly");
+					? t("app.editorTitle", "SOHO FOCUS Editor")
+					: t("app.name", "SOHO FOCUS");
 	}, [windowType, t]);
 
 	let content;
@@ -221,7 +221,7 @@ export default function App() {
 						<RecordlyMark className="size-12 text-accent" />
 						<div>
 							<h1 className="text-xl font-semibold tracking-tight">
-								{t("app.name", "Recordly")}
+								{t("app.name", "SOHO FOCUS")}
 							</h1>
 							<p className="text-sm text-foreground/65">
 								{t("app.subtitle", "Screen recording and editing")}

@@ -92,7 +92,7 @@
 	"splitClip": "Split Clip",
 	"redact": "Redact",
 	"autoMask": {
-		"description": "Recordly can scan and apply masks to sensitive information in your recordings. Accuracy is not 100%",
+		"description": "SOHO FOCUS can scan and apply masks to sensitive information in your recordings. Accuracy is not 100%",
 		"empty": "No sensitive info was detected.",
 		"scanPending": "Scanning...",
 		"upgrade": "Upgrade to automatically redact sensitive data"

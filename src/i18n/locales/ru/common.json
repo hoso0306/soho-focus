@@ -1,7 +1,7 @@
 {
 	"app": {
-		"name": "Recordly",
-		"editorTitle": "Редактор Recordly",
+		"name": "SOHO FOCUS",
+		"editorTitle": "Редактор SOHO FOCUS",
 		"subtitle": "Запись экрана и редактирование видео",
 		"language": "Язык",
 		"manageRecordings": "Открыть папку с записями"
@@ -38,8 +38,8 @@
 		"send": "Отправить отзыв",
 		"allowReply": "Ответить на мой отзыв (передать адрес почты)",
 		"sentTitle": "Запрос в поддержку отправлен",
-		"sentDescription": "Ваш запрос зарегистрирован в Recordly.",
-		"replyConfirmation": "Поддержка Recordly может ответить на почту, указанную в вашем аккаунте.",
+		"sentDescription": "Ваш запрос зарегистрирован в SOHO FOCUS.",
+		"replyConfirmation": "Поддержка SOHO FOCUS может ответить на почту, указанную в вашем аккаунте.",
 		"replyUnavailable": "Не удалось передать ваш адрес электронной почты.",
 		"signInRequired": "Войдите, чтобы отправить отзыв.",
 		"openHome": "Откройте главную страницу, чтобы войти.",
@@ -86,10 +86,10 @@
 		"preparing": "Подготовка обновления…",
 		"actionFailed": "Не удалось обновить приложение. Повторите попытку.",
 		"notification": "Обновление приложения",
-		"backgroundProgress": "Фоновая загрузка Recordly {{version}} · {{progress}}",
-		"ready": "Recordly {{version}} готов к установке.",
+		"backgroundProgress": "Фоновая загрузка SOHO FOCUS {{version}} · {{progress}}",
+		"ready": "SOHO FOCUS {{version}} готов к установке.",
 		"failed": "Не удалось завершить обновление. Повторите попытку.",
-		"available": "Доступна версия Recordly {{version}}.",
+		"available": "Доступна версия SOHO FOCUS {{version}}.",
 		"saveFirst": "Сохраните работу и перезапустите приложение, когда будете готовы.",
 		"later": "Позже",
 		"downloadingButton": "Загрузка · {{progress}}"
