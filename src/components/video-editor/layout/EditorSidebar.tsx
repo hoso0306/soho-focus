@@ -64,6 +64,7 @@ type Props = {
 	settingsPanelProps: ComponentProps<typeof SettingsPanel>;
 	canAnnotate: boolean;
 	onAddAnnotation: ComponentProps<typeof AnnotationGallery>["onAdd"];
+	onAddLogo?: ComponentProps<typeof AnnotationGallery>["onAddLogo"];
 };
 
 export function EditorSidebar({
@@ -76,6 +77,7 @@ export function EditorSidebar({
 	presets,
 	canAnnotate,
 	onAddAnnotation,
+	onAddLogo,
 }: Props) {
 	const { t: uiText } = useUiLocale();
 	const [advancedSections, setAdvancedSections] = useState<Record<string, boolean>>({});
@@ -224,6 +226,7 @@ export function EditorSidebar({
 								<AnnotationGallery
 									disabled={!canAnnotate}
 									onAdd={onAddAnnotation}
+									onAddLogo={onAddLogo}
 								/>
 							) : (
 								<InspectorPanel {...settingsPanelProps} advanced={advanced} />

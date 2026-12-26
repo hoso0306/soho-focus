@@ -3,12 +3,14 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, BoundingBox } from "@/components/ui/icons";
 import { useScopedT } from "@/contexts/I18nContext";
 import { type AnnotationInsert, TEXT_STYLES } from "./annotationGalleryItems";
+import { type LogoInsert, LogoSection } from "./layout/LogoSection";
 import { deleteTextPreset, useTextPresets } from "./textPresetStore";
 import type { AnnotationType } from "./types";
 
 type Props = {
 	disabled: boolean;
 	onAdd: (type: AnnotationType, insert: AnnotationInsert) => void;
+	onAddLogo?: (insert: LogoInsert) => void;
 };
 
 function Tile({
@@ -38,7 +40,7 @@ function Tile({
 
 const SAMPLE: CSSProperties = { fontSize: 13, fontWeight: 700, padding: "3px 10px" };
 
-export function AnnotationGallery({ disabled, onAdd }: Props) {
+export function AnnotationGallery({ disabled, onAdd, onAddLogo }: Props) {
 	const te = useScopedT("editing");
 	const t = useScopedT("editor");
 	const presets = useTextPresets();
@@ -134,6 +136,7 @@ export function AnnotationGallery({ disabled, onAdd }: Props) {
 					</Tile>
 				</div>
 			</section>
+			{onAddLogo && <LogoSection disabled={disabled} onAdd={onAddLogo} />}
 		</div>
 	);
 }

@@ -51,6 +51,7 @@ import { EditorPreviewPanel } from "./EditorPreviewPanel";
 import { EditorSidebar } from "./EditorSidebar";
 import { EditorTimelinePanel } from "./EditorTimelinePanel";
 import { installIconHints } from "./iconHints";
+import type { LogoInsert } from "./LogoSection";
 import { ProjectLoadError } from "./ProjectLoadError";
 import { ProjectLoadingStatus } from "./ProjectLoadingStatus";
 
@@ -287,6 +288,23 @@ export function EditorShell(props: Props) {
 			}),
 		};
 		ui.timelineRef.current?.addAnnotation(0, type, region);
+	};
+	const addLogo = ({ content, logo }: LogoInsert) => {
+		// One logo at a time: a new one replaces the old.
+		for (const region of timeline.annotationRegions.filter((r) => r.pinned))
+			annotationCommands.handleAnnotationDelete(region.id);
+		const endMs = Math.max(
+			Math.round(ui.duration * 1000),
+			...timeline.clipRegions.map((clip) => clip.endMs),
+		);
+		if (endMs <= 0) return;
+		annotationCommands.handleAnnotationAdded({ start: 0, end: endMs }, 0, "image", {
+			position: { x: 0, y: 0 },
+			size: { width: logo.width, height: logo.width },
+			content,
+			imageContent: content,
+			pinned: logo,
+		});
 	};
 	const wasImporting = useRef(false);
 	useEffect(() => {
@@ -622,6 +640,7 @@ export function EditorShell(props: Props) {
 								presets={presets}
 								canAnnotate={Boolean(project.videoPath) && ui.isPreviewReady}
 								onAddAnnotation={addAnnotationFromGallery}
+								onAddLogo={addLogo}
 								panelContent={
 									library.open ? (
 										<RecordingLibraryPanel

@@ -8,6 +8,7 @@ import {
 	DEFAULT_ANNOTATION_STYLE,
 	DEFAULT_FIGURE_DATA,
 } from "../types";
+import { readPinnedLogo } from "./logo";
 import { advanceMaskClock, readMaskGroup, readMaskTrack } from "./tracking";
 
 type Input = Partial<AnnotationRegion> & Pick<AnnotationRegion, "id">;
@@ -67,6 +68,7 @@ export function createAnnotation(input: Input, index = 0): AnnotationRegion {
 		},
 		style,
 		trackIndex: track(input.trackIndex),
+		...(readPinnedLogo(input.pinned) && { pinned: readPinnedLogo(input.pinned) }),
 		zIndex: finite(input.zIndex, index + 1),
 		...(input.figureData || type === "figure"
 			? { figureData: { ...DEFAULT_FIGURE_DATA, ...input.figureData } }

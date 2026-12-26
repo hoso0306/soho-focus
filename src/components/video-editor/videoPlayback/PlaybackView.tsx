@@ -5,6 +5,7 @@ import { formatAspectRatioForCSS } from "@/utils/aspectRatioUtils";
 import { GLASS_RIM_COLOR } from "../glassRim";
 import { PlaybackAnnotations } from "./PlaybackAnnotations";
 import { PlaybackCaptions } from "./PlaybackCaptions";
+import { PlaybackLogo } from "./PlaybackLogo";
 import type { PlaybackProps } from "./playbackProps";
 import type { usePlaybackCaptions } from "./usePlaybackCaptions";
 import type { usePlaybackControls } from "./usePlaybackControls";
@@ -338,6 +339,7 @@ export function PlaybackView(input: PlaybackViewInput) {
 						) : null}
 					</>
 					<PlaybackCaptions {...input} />
+					<PlaybackLogo regions={annotationRegions} />
 					<div
 						className="absolute inset-0"
 						style={{

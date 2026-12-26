@@ -655,6 +655,8 @@ export function getDefaultCaptionFontFamily() {
 }
 
 export interface AnnotationRegion {
+	/** Set for the corner logo, which is drawn against the whole video. */
+	pinned?: import("./annotations/logo").PinnedLogo;
 	maskGroup?: import("./annotations/tracking").MaskGroup;
 	maskTrack?: import("./annotations/tracking").MaskTrack;
 	motion?: import("./annotationMotion").AnnotationMotion;

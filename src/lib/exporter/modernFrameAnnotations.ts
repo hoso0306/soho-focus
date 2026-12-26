@@ -1,4 +1,5 @@
 import { Sprite, Texture } from "pixi.js";
+import { logoRect } from "@/components/video-editor/annotations/logo";
 import {
 	activeMask,
 	annotationPose,
@@ -149,7 +150,9 @@ export class FrameAnnotations {
 				width: this.context.config.width,
 				height: this.context.config.height,
 			};
-			const { x, y, width, height } = annotationRect(annotation, bounds);
+			const { x, y, width, height } = annotation.pinned
+				? logoRect(annotation.pinned, this.context.config.width, this.context.config.height)
+				: annotationRect(annotation, bounds);
 			if (width <= 0 || height <= 0) {
 				continue;
 			}
@@ -169,7 +172,11 @@ export class FrameAnnotations {
 			const sprite = new Sprite(texture);
 			sprite.position.set(x, y);
 			sprite.visible = false;
-			this.context.scene.annotationContainer.addChild(sprite);
+			if (annotation.pinned) {
+				// On the stage itself, so the camera zoom never moves the logo.
+				sprite.alpha = annotation.pinned.opacity;
+				this.context.scene.app?.stage.addChild(sprite);
+			} else this.context.scene.annotationContainer.addChild(sprite);
 			this.annotationSprites.push({ annotation, sprite, texture, canvas, width, height });
 		}
 	}
@@ -186,7 +193,7 @@ export class FrameAnnotations {
 		for (const entry of this.annotationSprites) {
 			const { sprite, annotation } = entry;
 			sprite.visible = isAnnotationActiveAtTime(annotation, currentTimeMs);
-			if (!sprite.visible || !mask) continue;
+			if (!sprite.visible || !mask || annotation.pinned) continue;
 			const pose = annotationPose(annotation, frame);
 			if (!pose) continue;
 			if (annotation.type === "text" && pose.chars !== entry.chars) {
@@ -236,6 +243,8 @@ export class FrameAnnotations {
 				this.context.scene.captionContainer.visible = false;
 			}
 
+			for (const { sprite, annotation } of this.annotationSprites)
+				if (annotation.pinned) sprite.visible = false;
 			this.context.scene.app!.render();
 
 			if (this.context.scene.annotationContainer) {

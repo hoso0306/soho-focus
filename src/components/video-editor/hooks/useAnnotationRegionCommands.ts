@@ -58,7 +58,7 @@ export function useAnnotationRegionCommands({
 				span: Span,
 				trackIndex = 0,
 				type: AnnotationType = "text",
-				placement?: Bounds,
+				placement?: Bounds & Partial<AnnotationRegion>,
 			) {
 				insert([
 					{

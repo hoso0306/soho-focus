@@ -1,3 +1,4 @@
+import { logoRect } from "@/components/video-editor/annotations/logo";
 import { annotationRect, evaluateScene } from "@/components/video-editor/annotations/scene";
 import {
 	type AnnotationRegion,
@@ -189,6 +190,17 @@ export async function renderAnnotations(
 		clips,
 	});
 	for (const { annotation, pose } of layers) {
+		if (annotation.pinned) {
+			ctx.save();
+			ctx.globalAlpha *= annotation.pinned.opacity;
+			const box = logoRect(annotation.pinned, canvasWidth, canvasHeight);
+			try {
+				await renderImage(ctx, annotation, box.x, box.y, box.width, box.height, assets);
+			} finally {
+				ctx.restore();
+			}
+			continue;
+		}
 		if (pose?.opacity === 0) continue;
 		await ensureAnnotationFont(annotation);
 		// These masks were already applied to the source. Drawing them again can
