@@ -12,6 +12,7 @@ const region = (motion: AnnotationRegion["motion"]) =>
 	({
 		type: "text",
 		startMs: 1000,
+		endMs: 5000,
 		position: { x: 10, y: 20 },
 		size: { width: 30, height: 10 },
 		motion,
@@ -28,8 +29,15 @@ describe("text presets", () => {
 
 	it("slides up into the authored position", () => {
 		const item = region(textPresetMotion("slide"));
-		expect(resolveAnnotationMotion(item, 1000)).toMatchObject({ y: 28, opacity: 0 });
+		expect(resolveAnnotationMotion(item, 1000)).toMatchObject({ y: 24, opacity: 0 });
 		expect(resolveAnnotationMotion(item, 2000)).toMatchObject({ y: 20, opacity: 1 });
+	});
+
+	it("fades out just before it ends", () => {
+		const item = region(textPresetMotion("slide"));
+		expect(resolveAnnotationMotion(item, 4700).opacity).toBe(1);
+		expect(resolveAnnotationMotion(item, 4850).opacity).toBeCloseTo(0.5);
+		expect(resolveAnnotationMotion(item, 5000).opacity).toBe(0);
 	});
 
 	it("reveals one character every 60 ms", () => {

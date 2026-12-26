@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Rnd } from "react-rnd";
 import { useScopedT } from "@/contexts/I18nContext";
 import { getAnnotationTextLayout, renderText } from "@/lib/exporter/annotationDrawing";
@@ -63,22 +63,34 @@ function VariantText({
 	chars?: number;
 }) {
 	const ref = useRef<HTMLCanvasElement>(null);
-	// Redraw once the web font arrives.
-	const [, setFontReady] = useState(0);
+	const [fontReady, setFontReady] = useState(0);
+	const { content, style } = annotation;
+	// Playback rerenders every frame; only these values change the pixels.
+	const drawing = JSON.stringify([content, style, width, height, scale, chars, fontReady]);
+	const latest = useRef(annotation);
+	latest.current = annotation;
+
 	useEffect(() => {
-		ensureAnnotationFont(annotation).then(() => setFontReady((n) => n + 1));
-	}, [annotation]);
-	useEffect(() => {
+		ensureAnnotationFont(latest.current).then(() => setFontReady((n) => n + 1));
+	}, [content, style.fontFamily, style.fontWeight, style.fontStyle]);
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `drawing` covers every input.
+	useLayoutEffect(() => {
 		const canvas = ref.current;
 		const ctx = canvas?.getContext("2d");
 		if (!canvas || !ctx) return;
 		// Extra resolution keeps the text sharp while it pops above full size.
 		const density = (window.devicePixelRatio || 1) * 1.25;
-		canvas.width = Math.max(1, Math.ceil(width * density));
-		canvas.height = Math.max(1, Math.ceil(height * density));
+		const pixelWidth = Math.max(1, Math.ceil(width * density));
+		const pixelHeight = Math.max(1, Math.ceil(height * density));
+		// Resizing reallocates the bitmap, so only do it when the box really changes.
+		if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+		if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.clearRect(0, 0, pixelWidth, pixelHeight);
 		ctx.scale(density, density);
-		renderText(ctx, annotation, 0, 0, width, height, scale, chars);
-	});
+		renderText(ctx, latest.current, 0, 0, width, height, scale, chars);
+	}, [drawing]);
 	return <canvas ref={ref} data-annotation-text style={{ width, height }} />;
 }
 

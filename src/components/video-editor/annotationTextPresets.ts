@@ -21,20 +21,49 @@ const motion = (easing: AnnotationMotion["easing"], keys: MotionKey[]): Annotati
 	keys,
 });
 
+const EXIT_MS = 300;
+
+const round = (value: number) => Math.round(value * 1000) / 1000;
+
+/** Samples a curve into keys, so playback can follow it with straight segments. */
+function sampled(durationMs: number, at: (t: number) => Partial<MotionKey>): MotionKey[] {
+	const steps = 24;
+	return Array.from({ length: steps + 1 }, (_, i) =>
+		key(Math.round((durationMs * i) / steps), i === steps ? {} : at(i / steps)),
+	);
+}
+
 export function textPresetMotion(id: TextPresetId): AnnotationMotion {
+	const fadeIn = (t: number) => round(Math.min(1, t * 2.5));
 	switch (id) {
 		case "slide":
-			return motion("easeOut", [key(0, { dy: 8, opacity: 0 }), key(450)]);
+			return {
+				...motion(
+					"linear",
+					// Fast start, long gentle landing.
+					sampled(600, (t) => ({ dy: round(4 * (1 - t) ** 4), opacity: fadeIn(t) })),
+				),
+				exitMs: EXIT_MS,
+			};
 		case "pop":
-			return motion("smooth", [
-				key(0, { scale: 0.3, opacity: 0 }),
-				key(220, { scale: 1.18 }),
-				key(340, { scale: 0.94 }),
-				key(460),
-			]);
+			return {
+				...motion(
+					"linear",
+					// A damped spring: one soft overshoot, then it settles.
+					sampled(650, (t) => ({
+						scale: round(1 - 0.4 * Math.exp(-6 * t) * Math.cos(10 * t)),
+						opacity: fadeIn(t),
+					})),
+				),
+				exitMs: EXIT_MS,
+			};
 		case "typing":
 			// The long tail keeps the typing clock intact when a cut splits the text.
-			return { ...motion("linear", [key(0), key(60000)]), typeMs: 60 };
+			return {
+				...motion("linear", [key(0), key(60000)]),
+				typeMs: 60,
+				exitMs: EXIT_MS,
+			};
 	}
 }
 

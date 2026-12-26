@@ -29,13 +29,15 @@ export interface AnnotationMotion {
 	playbackRate?: number;
 	/** Typewriter effect: milliseconds per revealed character. */
 	typeMs?: number;
+	/** Fade and shrink over this many milliseconds before the text ends. */
+	exitMs?: number;
 }
 const between = (v: unknown, min: number, max: number) =>
 	typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
 // Projects are untrusted. Keep only finite numeric transforms and bounded key counts.
 export function normalizeAnnotationMotion(value: unknown): AnnotationMotion | undefined {
 	if (!value || typeof value !== "object") return;
-	const { anchor, trigger, easing, keys, offsetMs, playbackRate, typeMs } =
+	const { anchor, trigger, easing, keys, offsetMs, playbackRate, typeMs, exitMs } =
 		value as AnnotationMotion;
 	if (
 		(anchor !== "overlay" && anchor !== "cursor") ||
@@ -72,6 +74,7 @@ export function normalizeAnnotationMotion(value: unknown): AnnotationMotion | un
 		easing,
 		keys: result,
 		...(between(typeMs, 10, 1000) && { typeMs }),
+		...(between(exitMs, 50, 2000) && { exitMs }),
 		...(trigger === "start" && between(offsetMs, 0, 86400000) && { offsetMs }),
 		...(trigger === "start" &&
 			between(playbackRate, Number.MIN_VALUE, 1e6) && { playbackRate }),
@@ -148,11 +151,18 @@ export function resolveAnnotationMotion(
 	const eased =
 		m.easing === "linear" ? t : m.easing === "smooth" ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 3;
 	const mix = (x: number, y: number) => x + (y - x) * eased;
+	// 1 until the exit starts, then eases down to 0 on the last frame.
+	let leaving = 1;
+	if (m.exitMs) {
+		const remaining = (a.endMs - timeMs) * (m.playbackRate ?? 1);
+		const k = Math.max(0, Math.min(1, remaining / m.exitMs));
+		leaving = k * k * (3 - 2 * k);
+	}
 	return {
 		x: base.x + mix(left.dx, right.dx),
 		y: base.y + mix(left.dy, right.dy),
-		opacity: mix(left.opacity, right.opacity),
-		scale: mix(left.scale, right.scale),
+		opacity: mix(left.opacity, right.opacity) * leaving,
+		scale: mix(left.scale, right.scale) * (0.92 + 0.08 * leaving),
 		rotation: mix(left.rotation, right.rotation),
 		...(m.typeMs && { chars: Math.max(0, Math.floor(elapsed / m.typeMs)) }),
 	};

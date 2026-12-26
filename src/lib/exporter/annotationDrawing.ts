@@ -136,6 +136,8 @@ function wrapText(ctx: CanvasRenderingContext2D, content: string, availableWidth
 	return { lines, brokeWord };
 }
 
+const fittedSizes = new WeakMap<AnnotationRegion, { key: string; size: number }>();
+
 export function getAnnotationTextLayout(
 	ctx: CanvasRenderingContext2D,
 	annotation: AnnotationRegion,
@@ -149,7 +151,11 @@ export function getAnnotationTextLayout(
 	const containerPadding = 8 * scaleFactor;
 	const fills = fillsRegion(style);
 	let scaledFontSize = style.fontSize * scaleFactor;
-	if (fills) {
+	const key = `${width}x${height}:${typeof document === "undefined" ? "" : document.fonts?.check(fontAt(32))}`;
+	const cached = fittedSizes.get(annotation);
+	if (fills && cached?.key === key) {
+		scaledFontSize = cached.size;
+	} else if (fills) {
 		// A circle only has room for its shorter side; a bubble keeps space for its tail.
 		const boxWidth = style.variant === "step" ? Math.min(width, height) : width;
 		const boxHeight = style.variant === "bubble" ? height * 0.8 : height;
@@ -165,6 +171,7 @@ export function getAnnotationTextLayout(
 			else high = size;
 		}
 		scaledFontSize = low;
+		fittedSizes.set(annotation, { key, size: low });
 	}
 	const font = fontAt(scaledFontSize);
 	ctx.font = font;
