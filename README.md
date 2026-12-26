@@ -1,3 +1,5 @@
+> **SOHO FOCUS** is a modified version of [Recordly](https://github.com/webadderallorg/Recordly), changed in December 2026 (name, logo, text styles, motion, MCP tools). Licensed under AGPL-3.0, see LICENSE.md. The original README follows.
+
 English · [简体中文](./README.zh-CN.md)
 
 <h1 align="center">

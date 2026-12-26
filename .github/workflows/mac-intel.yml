@@ -1,0 +1,47 @@
+name: Build SOHO FOCUS for Intel Mac
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Install bundled FFmpeg binary
+        run: node scripts/install-ffmpeg-static.mjs
+
+      - name: Install app dependencies
+        run: npx electron-builder install-app-deps
+
+      - name: Build app
+        run: |
+          npm run build:platform-native-helpers
+          npx tsc
+          npx vite build
+          npm run normalize:electron-main-cjs
+          npm run smoke:electron-main-cjs
+          npx electron-builder --mac --x64 --publish never -c.mac.identity=-
+          codesign --verify --deep --strict "release/mac/SOHO FOCUS.app"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SOHO-FOCUS-mac-intel
+          path: release/SOHO-FOCUS-mac-x64.dmg
+          if-no-files-found: error
+          retention-days: 90
