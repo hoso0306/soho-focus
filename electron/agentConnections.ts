@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import { lstat, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { appendFile, lstat, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { isDeepStrictEqual, promisify } from "node:util";
 import { app, safeStorage } from "electron";
@@ -561,6 +561,12 @@ export function agentConnections(
 		try {
 			return await configure(action);
 		} catch (e) {
+			// The panel only shows a generic message, so keep the real reason on disk.
+			console.error("[mcp]", e);
+			await appendFile(
+				path.join(app.getAppPath(), "mcp-error.log"),
+				new Date().toISOString() + " " + String((e as Error)?.stack ?? e) + "\n",
+			).catch(() => undefined);
 			return status({
 				error:
 					e instanceof ConfigConflict
