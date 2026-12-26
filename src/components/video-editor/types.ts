@@ -637,11 +637,13 @@ export interface AnnotationTextStyle {
 	textAlign: "left" | "center" | "right";
 	borderRadius: number;
 	/** Decorated text box. Plain text and per-line backgrounds leave this unset. */
-	variant?: "bubble" | "glass" | "neon" | "step";
+	variant?: "box" | "bubble" | "glass" | "neon" | "step";
+	/** Text and background grow with the region instead of using a fixed size. */
+	fit?: boolean;
 }
 
 function getDefaultAnnotationFontFamily() {
-	return '"SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif';
+	return "Inter, system-ui, sans-serif";
 }
 
 export function getDefaultCaptionFontFamily() {

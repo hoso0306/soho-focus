@@ -151,6 +151,15 @@ async function renderImage(
 	ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
 }
 
+/** Canvas silently falls back to another font until the face has loaded. */
+export async function ensureAnnotationFont(annotation: AnnotationRegion) {
+	if (annotation.type !== "text" || typeof document === "undefined") return;
+	const { fontFamily, fontWeight, fontStyle } = annotation.style;
+	await document.fonts
+		?.load(`${fontStyle} ${fontWeight} 32px ${fontFamily}`, annotation.content)
+		.catch(() => undefined);
+}
+
 export async function renderAnnotations(
 	ctx: CanvasRenderingContext2D,
 	annotations: AnnotationRegion[],
@@ -181,6 +190,7 @@ export async function renderAnnotations(
 	});
 	for (const { annotation, pose } of layers) {
 		if (pose?.opacity === 0) continue;
+		await ensureAnnotationFont(annotation);
 		// These masks were already applied to the source. Drawing them again can
 		// paint outside the recording when a later crop cuts through a mask.
 		if (annotation.maskGroup?.scanCrop) continue;
@@ -318,6 +328,7 @@ export async function renderAnnotationToCanvas(
 	scaleFactor: number = 1.0,
 	assets?: AnnotationRenderAssets,
 ): Promise<HTMLCanvasElement | null> {
+	await ensureAnnotationFont(annotation);
 	const canvasWidth = Math.max(1, Math.ceil(width));
 	const canvasHeight = Math.max(1, Math.ceil(height));
 	const canvas = document.createElement("canvas");

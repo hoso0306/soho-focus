@@ -72,7 +72,10 @@ export function AnnotationSettingsPanel({
 	const [customFonts, setCustomFonts] = useState<CustomFont[]>([]);
 
 	const fontFamilies = useMemo(
-		() => FONT_FAMILY_VALUES.map((f) => ({ value: f.value, label: t(f.labelKey) })),
+		() => [
+			{ value: "Inter, system-ui, sans-serif", label: "Inter" },
+			...FONT_FAMILY_VALUES.map((f) => ({ value: f.value, label: t(f.labelKey) })),
+		],
 		[t],
 	);
 

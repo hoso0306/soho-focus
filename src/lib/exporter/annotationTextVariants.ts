@@ -1,29 +1,36 @@
 import { splitTypedText } from "@/components/video-editor/annotationTextPresets";
 import type { AnnotationTextStyle } from "@/components/video-editor/types";
 
-/** Draws one centred box around all lines, then the text inside it. */
+type Region = { x: number; y: number; width: number; height: number };
+
+/** Draws a background that fills the region, then the text inside it. */
 export function drawTextVariant(
 	ctx: CanvasRenderingContext2D,
 	style: AnnotationTextStyle,
 	lines: string[],
-	centerX: number,
-	centerY: number,
+	region: Region,
 	fontSize: number,
 	chars?: number,
 ) {
 	const lineHeight = fontSize * 1.4;
 	const widths = lines.map((line) => ctx.measureText(line).width);
-	let width = Math.max(...widths) + fontSize * 1.3;
-	let height = lines.length * lineHeight + fontSize * 0.5;
-	if (style.variant === "step") width = height = Math.max(width, height);
-	const x = centerX - width / 2;
-	const y = centerY - height / 2;
+	// A thin margin keeps borders and glow inside the region.
+	const margin = Math.min(region.width, region.height) * (style.variant === "neon" ? 0.08 : 0.02);
+	let x = region.x + margin;
+	const y = region.y + margin;
+	let width = region.width - margin * 2;
+	let height = region.height - margin * 2;
+	if (style.variant === "bubble") height = region.height * 0.8 - margin;
+	if (style.variant === "step") {
+		width = height = Math.min(width, height);
+		x = region.x + (region.width - width) / 2;
+	}
+	const centerX = x + width / 2;
+	const centerY = y + height / 2;
 	const radius =
-		style.variant === "step"
-			? width / 2
-			: style.variant === "bubble"
-				? height / 2
-				: fontSize * 0.35;
+		style.variant === "step" || style.variant === "bubble"
+			? height / 2
+			: Math.min(fontSize * 0.35, height / 2);
 
 	ctx.save();
 	ctx.beginPath();
@@ -35,10 +42,11 @@ export function drawTextVariant(
 	ctx.fillStyle = style.backgroundColor;
 	ctx.fill();
 	if (style.variant === "bubble") {
+		const tail = region.y + region.height - margin - (y + height);
 		ctx.beginPath();
-		ctx.moveTo(centerX - fontSize * 0.35, y + height - 1);
-		ctx.lineTo(centerX, y + height + fontSize * 0.35);
-		ctx.lineTo(centerX + fontSize * 0.35, y + height - 1);
+		ctx.moveTo(centerX - tail * 0.8, y + height - 1);
+		ctx.lineTo(centerX, y + height + tail);
+		ctx.lineTo(centerX + tail * 0.8, y + height - 1);
 		ctx.fill();
 	}
 	if (style.variant === "glass" || style.variant === "neon") {
@@ -67,7 +75,21 @@ export function drawTextVariant(
 				remaining - Array.from(new Intl.Segmenter().segment(line)).length,
 			);
 		}
-		ctx.fillText(visible, centerX - widths[index] / 2, lineY);
+		const lineX =
+			style.textAlign === "left"
+				? x + fontSize * 0.6
+				: style.textAlign === "right"
+					? x + width - fontSize * 0.6 - widths[index]
+					: centerX - widths[index] / 2;
+		ctx.fillText(visible, lineX, lineY);
+		if (style.textDecoration === "underline") {
+			ctx.fillRect(
+				lineX,
+				lineY + fontSize * 0.5,
+				ctx.measureText(visible).width,
+				fontSize / 16,
+			);
+		}
 	});
 	ctx.restore();
 }

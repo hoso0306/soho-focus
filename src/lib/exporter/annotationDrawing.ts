@@ -97,25 +97,16 @@ export function renderArrow(
 	ctx.restore();
 }
 
-export function getAnnotationTextLayout(
-	ctx: CanvasRenderingContext2D,
-	annotation: AnnotationRegion,
-	width: number,
-	height: number,
-	scaleFactor: number,
-) {
-	const style = annotation.style;
-	const scaledFontSize = style.fontSize * scaleFactor;
-	const font = `${style.fontStyle === "italic" ? "italic" : "normal"} ${style.fontWeight === "bold" ? "bold" : "normal"} ${scaledFontSize}px ${style.fontFamily}`;
-	ctx.font = font;
-	const containerPadding = 8 * scaleFactor;
-	// Decorated boxes need room for their own padding inside the region.
-	const inset = scaledFontSize * (style.variant ? 1.3 : 0.4);
-	const availableWidth = Math.max(1, width - containerPadding * 2 - inset);
+/** Fitted and decorated text fills the region; other text keeps its own size. */
+function fillsRegion(style: AnnotationRegion["style"]) {
+	return Boolean(style.fit || style.variant);
+}
+
+function wrapText(ctx: CanvasRenderingContext2D, content: string, availableWidth: number) {
 	const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
-	const rawLines = annotation.content.split("\n");
 	const lines: string[] = [];
-	for (const rawLine of rawLines) {
+	let brokeWord = false;
+	for (const rawLine of content.split("\n")) {
 		if (!rawLine) {
 			lines.push("");
 			continue;
@@ -130,9 +121,9 @@ export function getAnnotationTextLayout(
 			if (current) lines.push(current);
 			current = "";
 			const token = word.trimStart();
+			if (ctx.measureText(token).width > availableWidth) brokeWord = true;
 			// Match preview word breaking without splitting an emoji or combining mark.
-			const graphemes = segmenter.segment(token);
-			for (const { segment } of graphemes) {
+			for (const { segment } of segmenter.segment(token)) {
 				if (current && ctx.measureText(current + segment).width > availableWidth) {
 					lines.push(current);
 					current = "";
@@ -142,6 +133,45 @@ export function getAnnotationTextLayout(
 		}
 		if (current) lines.push(current);
 	}
+	return { lines, brokeWord };
+}
+
+export function getAnnotationTextLayout(
+	ctx: CanvasRenderingContext2D,
+	annotation: AnnotationRegion,
+	width: number,
+	height: number,
+	scaleFactor: number,
+) {
+	const style = annotation.style;
+	const fontAt = (size: number) =>
+		`${style.fontStyle === "italic" ? "italic" : "normal"} ${style.fontWeight === "bold" ? "bold" : "normal"} ${size}px ${style.fontFamily}`;
+	const containerPadding = 8 * scaleFactor;
+	const fills = fillsRegion(style);
+	let scaledFontSize = style.fontSize * scaleFactor;
+	if (fills) {
+		// A circle only has room for its shorter side; a bubble keeps space for its tail.
+		const boxWidth = style.variant === "step" ? Math.min(width, height) : width;
+		const boxHeight = style.variant === "bubble" ? height * 0.8 : height;
+		let low = 1;
+		let high = Math.max(1, boxHeight);
+		for (let step = 0; step < 14; step++) {
+			const size = (low + high) / 2;
+			ctx.font = fontAt(size);
+			const wrapped = wrapText(ctx, annotation.content, Math.max(1, boxWidth - size * 1.2));
+			const fits =
+				!wrapped.brokeWord && wrapped.lines.length * size * 1.4 + size * 0.5 <= boxHeight;
+			if (fits) low = size;
+			else high = size;
+		}
+		scaledFontSize = low;
+	}
+	const font = fontAt(scaledFontSize);
+	ctx.font = font;
+	const availableWidth = fills
+		? (style.variant === "step" ? Math.min(width, height) : width) - scaledFontSize * 1.2
+		: width - containerPadding * 2 - scaledFontSize * 0.4;
+	const { lines } = wrapText(ctx, annotation.content, Math.max(1, availableWidth));
 	const lineHeight = scaledFontSize * 1.4;
 	const contentHeight = Math.max(1, lines.length) * lineHeight + scaledFontSize * 0.2;
 	const top = Math.max(containerPadding, (height - contentHeight) / 2);
@@ -151,7 +181,7 @@ export function getAnnotationTextLayout(
 		scaledFontSize,
 		lineHeight,
 		startY: top + scaledFontSize * 0.1 + lineHeight / 2,
-		height: Math.max(height, top + contentHeight + containerPadding),
+		height: fills ? height : Math.max(height, top + contentHeight + containerPadding),
 	};
 }
 
@@ -192,13 +222,14 @@ export function renderText(
 
 	const startY = y + layout.startY;
 
-	if (style.variant) {
+	const filled = style.backgroundColor && style.backgroundColor !== "transparent";
+	const variant = style.variant ?? (style.fit && filled ? "box" : undefined);
+	if (variant) {
 		drawTextVariant(
 			ctx,
-			style,
+			{ ...style, variant },
 			lines,
-			x + width / 2,
-			y + layout.startY + ((lines.length - 1) * lineHeight) / 2,
+			{ x, y, width, height },
 			scaledFontSize,
 			chars,
 		);

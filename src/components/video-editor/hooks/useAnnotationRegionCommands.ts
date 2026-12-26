@@ -8,7 +8,14 @@ import {
 	type Bounds,
 	createAnnotation,
 } from "../annotations/model";
-import type { AnnotationRegion, AnnotationType, BlurMode, CropRegion, FigureData } from "../types";
+import {
+	type AnnotationRegion,
+	type AnnotationType,
+	type BlurMode,
+	type CropRegion,
+	DEFAULT_ANNOTATION_STYLE,
+	type FigureData,
+} from "../types";
 
 interface Params {
 	onSelectAnnotation: (id: string | null) => void;
@@ -60,6 +67,10 @@ export function useAnnotationRegionCommands({
 						type,
 						trackIndex,
 						content: type === "text" ? placeholder : "",
+						// Gallery items pass their own style in `placement`.
+						...(type === "text" && {
+							style: { ...DEFAULT_ANNOTATION_STYLE, fit: true },
+						}),
 						...placement,
 					},
 				]);

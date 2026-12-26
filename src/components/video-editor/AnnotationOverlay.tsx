@@ -1,7 +1,8 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Rnd } from "react-rnd";
 import { useScopedT } from "@/contexts/I18nContext";
-import { renderText } from "@/lib/exporter/annotationDrawing";
+import { getAnnotationTextLayout, renderText } from "@/lib/exporter/annotationDrawing";
+import { ensureAnnotationFont } from "@/lib/exporter/annotationRenderer";
 import { getSquircleCssRadius } from "@/lib/geometry/squircle";
 import { cn } from "@/lib/utils";
 import { getArrowComponent } from "./ArrowSvgs";
@@ -62,6 +63,11 @@ function VariantText({
 	chars?: number;
 }) {
 	const ref = useRef<HTMLCanvasElement>(null);
+	// Redraw once the web font arrives.
+	const [, setFontReady] = useState(0);
+	useEffect(() => {
+		ensureAnnotationFont(annotation).then(() => setFontReady((n) => n + 1));
+	}, [annotation]);
 	useEffect(() => {
 		const canvas = ref.current;
 		const ctx = canvas?.getContext("2d");
@@ -146,10 +152,17 @@ export function AnnotationOverlay({
 		textInputRef.current?.select();
 	}, [isEditing]);
 
+	// The inline editor uses the same fitted size as the drawn text.
+	const measure =
+		isEditing && annotation.style.fit && document.createElement("canvas").getContext("2d");
+	const editFontSize = measure
+		? getAnnotationTextLayout(measure, annotation, width, height, sizeScale).scaledFontSize
+		: annotation.style.fontSize * sizeScale;
+
 	const textStyle: CSSProperties = {
 		color: annotation.style.color,
 		backgroundColor: annotation.style.backgroundColor,
-		fontSize: `${annotation.style.fontSize * sizeScale}px`,
+		fontSize: `${editFontSize}px`,
 		fontFamily: annotation.style.fontFamily,
 		fontWeight: annotation.style.fontWeight,
 		fontStyle: annotation.style.fontStyle,
@@ -176,7 +189,7 @@ export function AnnotationOverlay({
 	const renderContent = () => {
 		switch (annotation.type) {
 			case "text":
-				if (annotation.style.variant && !isEditing) {
+				if ((annotation.style.variant || annotation.style.fit) && !isEditing) {
 					return (
 						<VariantText
 							annotation={annotation}

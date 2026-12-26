@@ -22,8 +22,10 @@ const base: Partial<AnnotationTextStyle> = {
 	fontWeight: "bold",
 	fontSize: 48,
 	textAlign: "center",
+	fontFamily: "Inter, system-ui, sans-serif",
+	fit: true,
 };
-const size = { width: 36, height: 14 };
+const size = { width: 30, height: 10 };
 
 export const TEXT_STYLES: TextStyleItem[] = [
 	{
@@ -38,7 +40,7 @@ export const TEXT_STYLES: TextStyleItem[] = [
 		id: "box",
 		labelKey: "textStyleBox",
 		fallback: "Dark box",
-		style: { ...base, backgroundColor: "rgba(17, 17, 17, 0.88)" },
+		style: { ...base, variant: "box", backgroundColor: "rgba(17, 17, 17, 0.88)" },
 		size,
 		sample: { color: "#fff", background: "#111", borderRadius: 6 },
 	},
@@ -82,7 +84,7 @@ export const TEXT_STYLES: TextStyleItem[] = [
 		labelKey: "textStyleStep",
 		fallback: "Step number",
 		style: { ...base, variant: "step", backgroundColor: "#2563EB" },
-		size: { width: 10, height: 16 },
+		size: { width: 7, height: 12.4 },
 		sample: {
 			color: "#fff",
 			background: "#2563EB",
