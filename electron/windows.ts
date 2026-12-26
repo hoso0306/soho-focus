@@ -718,6 +718,7 @@ export function createHudOverlayWindow(): BrowserWindow {
 		// The HUD is Recordly's persistent top-level window, so it owns the
 		// Windows taskbar entry while auxiliary overlays stay hidden there.
 		...getHudOverlayTaskbarOptions(process.platform),
+		...(process.platform !== "darwin" && { icon: WINDOW_ICON_PATH }),
 		hasShadow: false,
 		show: false,
 		webPreferences: {
