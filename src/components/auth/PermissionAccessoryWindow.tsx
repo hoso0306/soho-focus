@@ -9,7 +9,7 @@ export default function PermissionAccessoryWindow() {
 		new URLSearchParams(window.location.search).get("permission") === "screen"
 			? "Screen Recording"
 			: "Accessibility";
-	const applicationLabel = `Recordly ${permission}`;
+	const applicationLabel = `SOHO FOCUS ${permission}`;
 	const [error, setError] = useState(false);
 	return (
 		<div className="h-screen w-screen p-2">

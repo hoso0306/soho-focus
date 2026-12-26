@@ -19,8 +19,9 @@ import { SlidingHighlightGroup } from "@/components/ui/sliding-highlight";
 import type { SettingsSection } from "@/components/video-editor/SettingsSections";
 import { useI18n } from "@/contexts/I18nContext";
 import { signOutRecordly } from "@/lib/auth/recordlyAuth";
+import { LOCAL_EDITION } from "@/lib/edition";
 
-export function RecordlyAccountMenu({
+function RecordlyAccountMenuContent({
 	onSignIn,
 	onSettings,
 	className,
@@ -119,7 +120,10 @@ export function RecordlyAccountMenu({
 								<span className="mt-1 block text-xs text-muted">
 									{billing.status?.billing.plan === "pro" ? (
 										<span
-											aria-label={t("settings.account.plusPlan", "Cloud plan")}
+											aria-label={t(
+												"settings.account.plusPlan",
+												"Cloud plan",
+											)}
 										>
 											<PlusBadge />
 										</span>
@@ -258,4 +262,8 @@ export function RecordlyAccountMenu({
 			</Modal>
 		</>
 	);
+}
+
+export function RecordlyAccountMenu(props: Parameters<typeof RecordlyAccountMenuContent>[0]) {
+	return LOCAL_EDITION ? null : <RecordlyAccountMenuContent {...props} />;
 }

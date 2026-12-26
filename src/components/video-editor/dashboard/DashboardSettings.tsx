@@ -6,6 +6,7 @@ import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { useI18n } from "@/contexts/I18nContext";
 import { loadAppSetting, saveAppSetting } from "@/lib/appSettings";
+import { LOCAL_EDITION } from "@/lib/edition";
 import { supportsHudCaptureProtection } from "@/lib/hudCaptureProtection";
 import {
 	parseRecordingDisplayDimming,
@@ -171,7 +172,7 @@ export function DashboardSettings({
 					"motion",
 					"shortcuts",
 					...(window.electronAPI?.agentSettings ? ["agents" as const] : []),
-					"account",
+					...(LOCAL_EDITION ? [] : ["account" as const]),
 					...(import.meta.env.DEV ? ["developer" as const] : []),
 				]}
 			>

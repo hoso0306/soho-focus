@@ -23,6 +23,7 @@ import {
 } from "@/lib/auth/recordlyAuth";
 import { SAVED_SIGN_IN_LOCKED, SESSION_SAVE_FAILED } from "@/lib/auth/savedSignIn";
 import { copyTextToClipboard } from "@/lib/clipboard";
+import { LOCAL_EDITION } from "@/lib/edition";
 import { beginAppOperation } from "@/lib/feedback/diagnostics";
 import { uiEntrance } from "@/lib/uiSpring";
 import { isMac } from "@/utils/platformUtils";
@@ -139,7 +140,7 @@ export function RecordlySignInDialog({
 	const awaitingSignIn = useRef(false);
 	const wide = onboarding || variant === "wide";
 	const [{ page, direction }, setPage] = useState<{ page: OnboardingStage; direction: number }>({
-		page: "account",
+		page: LOCAL_EDITION && onboarding ? "permissions" : "account",
 		direction: 1,
 	});
 	const switchingAccount =

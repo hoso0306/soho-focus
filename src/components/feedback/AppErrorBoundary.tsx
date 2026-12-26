@@ -13,7 +13,7 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, { error
 	}
 	componentDidCatch(error: Error, info: ErrorInfo) {
 		recordReactCrash(error, info.componentStack);
-		console.error("[Recordly] View failed:", error, info.componentStack ?? "");
+		console.error("[SOHO FOCUS] View failed:", error, info.componentStack ?? "");
 	}
 	render() {
 		if (!this.state.error) return this.props.children;
@@ -69,7 +69,7 @@ function CrashFallback({ error }: { error: string }) {
 	return (
 		<main className="flex min-h-screen items-center justify-center bg-background p-6 text-foreground">
 			<div className="w-full max-w-lg rounded-2xl border border-border bg-surface p-8">
-				<h1 className="text-xl font-semibold">Recordly ran into a problem</h1>
+				<h1 className="text-xl font-semibold">SOHO FOCUS ran into a problem</h1>
 				<p className="my-4 text-sm text-muted-foreground">
 					Send the error logs to support, then reopen Recordly to try again.
 				</p>

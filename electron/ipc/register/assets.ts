@@ -16,11 +16,11 @@ export function registerAssetHandlers() {
 	registerUnsplashWallpaperHandlers();
 	async function resolveReadableLocalFilePath(filePath: string) {
 		if (!isAllowedLocalReadPath(filePath))
-			throw new Error("File is outside Recordly's approved locations");
+			throw new Error("File is outside SOHO FOCUS's approved locations");
 		const normalizedPath = normalizePath(filePath);
 		const resolvedPath = await fs.realpath(normalizedPath).catch(() => normalizedPath);
 		if (!isAllowedLocalReadPath(resolvedPath))
-			throw new Error("File is outside Recordly's approved locations");
+			throw new Error("File is outside SOHO FOCUS's approved locations");
 		const stats = await fs.stat(resolvedPath);
 		if (!stats.isFile()) {
 			throw new Error("Path is not a readable file");
@@ -155,7 +155,7 @@ export function registerAssetHandlers() {
 		try {
 			if (!isTrustedRenderer(event)) throw new Error("Untrusted local file request");
 			if (typeof filePath !== "string" || !filePath)
-				throw new Error("File is outside Recordly's approved locations");
+				throw new Error("File is outside SOHO FOCUS's approved locations");
 			const resolved = await resolveReadableLocalFilePath(filePath);
 
 			const data = await fs.readFile(resolved);

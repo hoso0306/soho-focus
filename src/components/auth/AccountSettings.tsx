@@ -341,7 +341,7 @@ export function AccountSettings({
 					<p>
 						{t(
 							"settings.account.signOutDescription",
-							"Sign out of Recordly on all devices. Local projects stay on this computer.",
+							"Sign out of SOHO FOCUS on all devices. Local projects stay on this computer.",
 						)}
 					</p>
 					<Button

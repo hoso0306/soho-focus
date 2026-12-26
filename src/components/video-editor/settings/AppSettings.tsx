@@ -11,6 +11,7 @@ import { SettingsCategory, SettingsSections } from "@/components/video-editor/Se
 import { useI18n } from "@/contexts/I18nContext";
 import type { AppLocale } from "@/i18n/config";
 import { SUPPORTED_LOCALES } from "@/i18n/config";
+import { LOCAL_EDITION } from "@/lib/edition";
 
 import { DeveloperMotionSettings, developerMotionSettingsKeys } from "./DeveloperMotionSettings";
 import { MotionPresetCards } from "./MotionPresetCards";
@@ -78,7 +79,8 @@ export function AppSettings(props: Props) {
 	} = props.app;
 	const { locale, setLocale } = useI18n();
 	const showDevMotionControls = import.meta.env.DEV;
-	const showUpdateChannel = typeof experimentalUpdatesEnabled === "boolean" || updateChannelLoadFailed;
+	const showUpdateChannel =
+		typeof experimentalUpdatesEnabled === "boolean" || updateChannelLoadFailed;
 	return (
 		<SettingsSections
 			categories={
@@ -86,13 +88,19 @@ export function AppSettings(props: Props) {
 					? [
 							"general",
 							"shortcuts",
-							"account",
+							...(LOCAL_EDITION ? [] : ["account" as const]),
 							"permissions",
 							"motion",
 							...(showUpdateChannel ? ["updates" as const] : []),
 							...(showDevMotionControls ? ["developer" as const] : []),
 						]
-					: ["general", "shortcuts", "account", "permissions", "motion"]
+					: [
+							"general",
+							"shortcuts",
+							...(LOCAL_EDITION ? [] : ["account" as const]),
+							"permissions",
+							"motion",
+						]
 			}
 		>
 			<SettingsCategory category="account">
@@ -188,20 +196,29 @@ export function AppSettings(props: Props) {
 							)}
 						>
 							{updateChannelLoadFailed ? (
-								<Button size="sm" variant="secondary" onPress={() => void loadExperimentalUpdatesPreference()}>
-									{tSettings("updates.loadFailed", "Could not load the update channel. Try again.")}
+								<Button
+									size="sm"
+									variant="secondary"
+									onPress={() => void loadExperimentalUpdatesPreference()}
+								>
+									{tSettings(
+										"updates.loadFailed",
+										"Could not load the update channel. Try again.",
+									)}
 								</Button>
-							) : <Switch
-								checked={experimentalUpdatesEnabled === true}
-								disabled={savingExperimentalUpdates}
-								onCheckedChange={(enabled) =>
-									void updateExperimentalUpdatesPreference(enabled)
-								}
-								aria-label={tSettings(
-									"updates.experimental",
-									"Experimental updates",
-								)}
-							/>}
+							) : (
+								<Switch
+									checked={experimentalUpdatesEnabled === true}
+									disabled={savingExperimentalUpdates}
+									onCheckedChange={(enabled) =>
+										void updateExperimentalUpdatesPreference(enabled)
+									}
+									aria-label={tSettings(
+										"updates.experimental",
+										"Experimental updates",
+									)}
+								/>
+							)}
 						</SettingsRow>
 					</section>
 				)}

@@ -739,7 +739,7 @@ async function openProject(projectPath: string, isCurrent: () => boolean, source
 				return {
 					success: false,
 					canceled: false,
-					message: "Open this project in Recordly to approve external media.",
+					message: "Open this project in SOHO FOCUS to approve external media.",
 				};
 			}
 			exact.add(value);

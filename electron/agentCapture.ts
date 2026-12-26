@@ -46,7 +46,7 @@ function checkIdle() {
 		state.windowsNativeCaptureActive ||
 		state.ffmpegScreenRecordingActive
 	) {
-		throw Error("A Recordly recording is already active.");
+		throw Error("A SOHO FOCUS recording is already active.");
 	}
 }
 
@@ -118,7 +118,7 @@ export async function prepareAgentCapture(
 		process.platform === "darwin" &&
 		systemPreferences.getMediaAccessStatus("screen") !== "granted"
 	)
-		throw Error("Allow Recordly screen recording in System Settings first.");
+		throw Error("Allow SOHO FOCUS screen recording in System Settings first.");
 	if (request.op === "start") checkIdle();
 	const sources = await availableSources();
 	if (request.op === "list") {

@@ -14,6 +14,7 @@ import {
 import { Check, Copy } from "@/components/ui/icons";
 import { Label } from "@/components/ui/label";
 import { useI18n, useI18n as useUiLocale } from "@/contexts/I18nContext";
+import { LOCAL_EDITION } from "@/lib/edition";
 import type { Props } from "./cloudShareProps";
 import { CLOUD_SHARE_ENDPOINT as DEFAULT_CLOUD_ENDPOINT } from "./endpoint";
 import { PublishedVideoPreview } from "./PublishedVideoPreview";
@@ -25,7 +26,7 @@ import {
 } from "./shareCapacity";
 import { useCloudShareController } from "./useCloudShareController";
 
-export function CloudShareButton(props: Props & { inlineContainer?: HTMLElement | null }) {
+function CloudShareButtonContent(props: Props & { inlineContainer?: HTMLElement | null }) {
 	const {
 		onRegenerate,
 		filePath,
@@ -321,4 +322,8 @@ export function CloudShareButton(props: Props & { inlineContainer?: HTMLElement 
 			</Dialog>
 		</>
 	);
+}
+
+export function CloudShareButton(props: Parameters<typeof CloudShareButtonContent>[0]) {
+	return LOCAL_EDITION ? null : <CloudShareButtonContent {...props} />;
 }

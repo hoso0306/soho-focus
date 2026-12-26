@@ -794,7 +794,7 @@ body{background:transparent;overflow:hidden;width:100vw;height:100vh}
 				// Preserve unsaved edits and exports. Reveal the file only after the
 				// HUD finishes writing it, when the editor cannot hydrate the session.
 				void recordingEditorLoading.wait().then(({ error, videoPath }) => {
-					if (error) dialog.showErrorBox("Recordly", error);
+					if (error) dialog.showErrorBox("SOHO FOCUS", error);
 					else if (videoPath) shell.showItemInFolder(videoPath);
 				});
 			} else setCurrentProjectPath(null);

@@ -82,7 +82,7 @@ export function registerEditorAgent(
 				const token = request.token;
 				const scope = connections.scopeFor(token);
 				delete request.token;
-				if (!scope) return fail("Access denied. Check your Recordly agent permissions.");
+				if (!scope) return fail("Access denied. Check your SOHO FOCUS agent permissions.");
 				if (request.kind === "access") return socket.end(JSON.stringify({ scope }));
 				const e = request.edit;
 				if (!allowsEditorRequest(scope, request)) return fail("Access denied");
@@ -104,7 +104,7 @@ export function registerEditorAgent(
 					].includes(request.kind) ||
 					request.root !== (await realpath(library))
 				)
-					return fail("Wrong Recordly library");
+					return fail("Wrong SOHO FOCUS library");
 				request.root = library;
 				if (request.kind === "trash") {
 					if (pending) return fail("Editor busy");
@@ -255,7 +255,7 @@ export function registerEditorAgent(
 				if (connections.scopeFor(token) !== scope) return fail("Access revoked");
 				const sender = editor?.webContents;
 				if (!sender || !isTrustedRendererDocument(sender.getURL()))
-					return fail("Open a Recordly project first");
+					return fail("Open a SOHO FOCUS project first");
 				if (!capture && !mounted.has(sender)) return fail("Editor did not load");
 				if (e?.action === "workflow" && e.op === "request_share" && !editor?.isVisible())
 					return fail("Show the editor before requesting share approval.");

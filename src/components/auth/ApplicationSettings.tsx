@@ -28,7 +28,7 @@ export function ApplicationSettings() {
 					throw new Error(
 						t(
 							"settings.application.restart",
-							"Restart Recordly to load application preferences.",
+							"Restart SOHO FOCUS to load application preferences.",
 						),
 					);
 				const result = patch
@@ -67,8 +67,8 @@ export function ApplicationSettings() {
 	}, [run]);
 	const isMac = preferences?.platform === "darwin";
 	const showLabel = isMac
-		? t("settings.application.showDock", "Show Recordly in the Dock")
-		: t("settings.application.showTaskbar", "Show Recordly in the taskbar");
+		? t("settings.application.showDock", "Show SOHO FOCUS in the Dock")
+		: t("settings.application.showTaskbar", "Show SOHO FOCUS in the taskbar");
 	const hideLabel = isMac
 		? t("settings.application.hideDock", "Hide from Dock while recording")
 		: t("settings.application.hideTaskbar", "Hide from taskbar while recording");
@@ -124,11 +124,11 @@ export function ApplicationSettings() {
 									? isMac
 										? t(
 												"settings.application.hideDockDependency",
-												"Turn on Show Recordly in the Dock to use this option.",
+												"Turn on Show SOHO FOCUS in the Dock to use this option.",
 											)
 										: t(
 												"settings.application.hideTaskbarDependency",
-												"Turn on Show Recordly in the taskbar to use this option.",
+												"Turn on Show SOHO FOCUS in the taskbar to use this option.",
 											)
 									: isMac
 										? t(

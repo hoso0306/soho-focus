@@ -1,5 +1,6 @@
 import { Button } from "@heroui/react";
 import { useScopedT } from "@/contexts/I18nContext";
+import { LOCAL_EDITION } from "@/lib/edition";
 import { useBilling } from "./BillingProvider";
 import { getDiscountPercent, getPlusPrice } from "./pricingOffer";
 
@@ -7,7 +8,7 @@ export function showUpgradePromotion() {
 	return !import.meta.env.DEV;
 }
 
-export function UpgradeButton({
+function UpgradeButtonContent({
 	className,
 	label,
 	showDiscount = true,
@@ -49,4 +50,8 @@ export function UpgradeButton({
 			)}
 		</Button>
 	);
+}
+
+export function UpgradeButton(props: Parameters<typeof UpgradeButtonContent>[0]) {
+	return LOCAL_EDITION ? null : <UpgradeButtonContent {...props} />;
 }

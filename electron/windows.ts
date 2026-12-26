@@ -1260,7 +1260,7 @@ export function createEditorWindow(inactive = false, background = false): Browse
 		resizable: true,
 		alwaysOnTop: false,
 		skipTaskbar: false,
-		title: "Recordly",
+		title: "SOHO FOCUS",
 		show: false,
 		backgroundColor: "#000000",
 		webPreferences: {

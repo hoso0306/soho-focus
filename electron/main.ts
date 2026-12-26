@@ -1127,7 +1127,7 @@ function updateTrayMenu(recording: boolean = false) {
 	const trayIcon = recording ? getRecordingTrayIcon() : getDefaultTrayIcon();
 	const trayToolTip = recording
 		? nativeT("stopTooltip", { source: selectedSourceName })
-		: "Recordly";
+		: "SOHO FOCUS";
 	const menuTemplate = recording
 		? [
 				{

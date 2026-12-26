@@ -749,7 +749,7 @@ export async function requestUpdateRestart(
 			preparing: true,
 			detail,
 		});
-		writeUpdaterLog(`Preparing Windows update ${version} while Recordly is running.`);
+		writeUpdaterLog(`Preparing Windows update ${version} while SOHO FOCUS is running.`);
 		preparedWindowsUpdate = await prepareWindowsUpdate(
 			installer,
 			path.dirname(process.execPath),

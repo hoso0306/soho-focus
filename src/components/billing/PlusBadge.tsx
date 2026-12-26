@@ -1,6 +1,7 @@
+import { LOCAL_EDITION } from "@/lib/edition";
 import "./PlusBadge.css";
 
-export function PlusBadge({
+function PlusBadgeContent({
 	size = "sm",
 	className = "",
 }: {
@@ -12,4 +13,8 @@ export function PlusBadge({
 			<span className="plus-badge__label">CLOUD</span>
 		</span>
 	);
+}
+
+export function PlusBadge(props: Parameters<typeof PlusBadgeContent>[0]) {
+	return LOCAL_EDITION ? null : <PlusBadgeContent {...props} />;
 }

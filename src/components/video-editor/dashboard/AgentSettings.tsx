@@ -193,7 +193,7 @@ function ConnectionForm({
 			)}
 			{repair && !notice && !state.error && (
 				<p className="text-sm text-warning">
-					Recordly couldn’t verify the saved setup for {name}. Repair it to restore
+					SOHO FOCUS couldn’t verify the saved setup for {name}. Repair it to restore
 					access.
 				</p>
 			)}

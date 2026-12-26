@@ -4,8 +4,8 @@ import { beginHudCaptureProtection } from "../../../windows";
 import { bringSelectedWindowForward } from "../../register/sources";
 import { type NativeMacRecordingOptions, type SelectedSource } from "../../types";
 import {
-	LinuxPortalSelectionCancelled,
 	isLinuxPortalCaptureEnabled,
+	LinuxPortalSelectionCancelled,
 	startLinuxPortalCapture,
 } from "../linuxPortal";
 import type { RecordingHandlerContext } from "./handlerContext";
@@ -61,7 +61,7 @@ export function registerNativeStart(context: RecordingHandlerContext) {
 								event.sender.send("recording-interrupted", {
 									reason: "capture-failed",
 									message:
-										"Wayland screen capture was interrupted. Recordly will try to recover the recording.",
+										"Wayland screen capture was interrupted. SOHO FOCUS will try to recover the recording.",
 								});
 							}
 						},

@@ -189,7 +189,7 @@ export async function runMp4Export(context: ExportBranchContext): Promise<Export
 					toast.warning(
 						translate(
 							"editor.exportStatus.nvidiaCudaFallback",
-							"NVIDIA CUDA export failed. Recordly is trying another export path.",
+							"NVIDIA CUDA export failed. SOHO FOCUS is trying another export path.",
 						),
 					);
 				}

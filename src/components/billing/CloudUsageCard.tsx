@@ -2,12 +2,13 @@ import { Button, Card, ProgressBar } from "@heroui/react";
 import { Cloud } from "@phosphor-icons/react";
 import { ErrorReportButton } from "@/components/feedback/ErrorReportButton";
 import { useI18n } from "@/contexts/I18nContext";
+import { LOCAL_EDITION } from "@/lib/edition";
 import { useBilling } from "./BillingProvider";
 import { formatCloudBytes } from "./formatBillingValues";
 import { showUpgradePromotion, UpgradeButton } from "./UpgradeButton";
 import "./Billing.css";
 
-export function CloudUsageCard({
+function CloudUsageCardContent({
 	onSignIn,
 	className = "",
 	lowStorageOnly = false,
@@ -142,4 +143,8 @@ export function CloudUsageCard({
 			)}
 		</Card>
 	);
+}
+
+export function CloudUsageCard(props: Parameters<typeof CloudUsageCardContent>[0]) {
+	return LOCAL_EDITION ? null : <CloudUsageCardContent {...props} />;
 }

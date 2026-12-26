@@ -123,7 +123,7 @@ export function AutoMask({
 							<p className="text-sm text-muted-foreground">
 								{t(
 									"autoMask.description",
-									"Recordly can scan and apply masks to sensitive information in your recordings. Accuracy is not 100%",
+									"SOHO FOCUS can scan and apply masks to sensitive information in your recordings. Accuracy is not 100%",
 								)}
 							</p>
 						</Modal.Header>

@@ -3,9 +3,10 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
 import { toast } from "@/components/ui/toast";
 import { useI18n as useUiLocale } from "@/contexts/I18nContext";
+import { LOCAL_EDITION } from "@/lib/edition";
 import { type AnnouncementConfig, dashboardAnnouncements } from "./announcementConfig";
 
-export function DashboardAnnouncements({
+function DashboardAnnouncementsContent({
 	config = dashboardAnnouncements,
 }: {
 	config?: AnnouncementConfig;
@@ -99,4 +100,8 @@ export function DashboardAnnouncements({
 			)}
 		</Card>
 	);
+}
+
+export function DashboardAnnouncements(props: Parameters<typeof DashboardAnnouncementsContent>[0]) {
+	return LOCAL_EDITION ? null : <DashboardAnnouncementsContent {...props} />;
 }

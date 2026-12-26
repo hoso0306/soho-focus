@@ -23,7 +23,7 @@ export function isDemoSession(s: Session) {
 let recording = false;
 
 // This deterministic sample is also usable on offline installations.
-const sample = `<!doctype html><meta charset="utf-8"><title>Recordly demo</title>
+const sample = `<!doctype html><meta charset="utf-8"><title>SOHO FOCUS demo</title>
 <style>
 body{background:#f1f5fd;color:#17375a;font:22px system-ui;margin:85px auto;width:780px}
 main{border:1px solid #d1d8e4;background:white;box-shadow:0 16px 54px #2540600c;padding:40px 60px;border-radius:24px}

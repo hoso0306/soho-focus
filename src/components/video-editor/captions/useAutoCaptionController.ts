@@ -447,7 +447,7 @@ export function useAutoCaptionController({
 			return { error: "Caption generation or model management is already in progress." };
 		if (!videoSourcePath) return { error: "Wait for a local source video." };
 		if (!modelInstalled)
-			return { error: "Install the selected local speech model in Recordly first." };
+			return { error: "Install the selected local speech model in SOHO FOCUS first." };
 		agentJob.current = { projectPath, source: videoSourcePath, status: "running" };
 		const job = agentJob.current;
 		void generate(() => agentJob.current === job && isCurrent(), commitTranscription).then(

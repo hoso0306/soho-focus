@@ -164,7 +164,7 @@ export function OnboardingTitleBrand() {
 			className="inline-flex items-center gap-2 whitespace-nowrap align-bottom"
 		>
 			<OnboardingTitleLogo />
-			Recordly
+			SOHO FOCUS
 		</span>
 	);
 }

@@ -360,7 +360,7 @@ it.each([
 	expect(recordingEditorLoading.stageBlockedRecording(43, "/recordings/old.mp4")).toBe(false);
 	await mocks.handlers.get("finish-recording-editor")!({ sender }, error);
 	if (error) {
-		expect(mocks.showError).toHaveBeenCalledWith("Recordly", error);
+		expect(mocks.showError).toHaveBeenCalledWith("SOHO FOCUS", error);
 		expect(mocks.reveal).not.toHaveBeenCalled();
 	} else {
 		expect(mocks.reveal).toHaveBeenCalledExactlyOnceWith("/recordings/new.mp4");
