@@ -646,7 +646,7 @@ export function EditorShell(props: Props) {
 								void library.addToTimeline(paths, index);
 						}}
 					>
-						<div className="editor-workspace relative z-10 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_auto] grid-rows-[minmax(0,1fr)_auto] pt-3">
+						<div className="editor-workspace relative z-10 grid min-h-0 flex-1 grid-cols-[auto_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] pt-3">
 							<EditorSidebar
 								presets={presets}
 								canAnnotate={Boolean(project.videoPath) && ui.isPreviewReady}

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/icons";
 import { Switch } from "@/components/ui/switch";
 import { useI18n } from "@/contexts/I18nContext";
+import { LOCAL_EDITION } from "@/lib/edition";
 import { SettingsInfo } from "../SettingsInfo";
 import { SettingsRow } from "../SettingsRow";
 import styles from "./AppUpdateSettings.module.css";
@@ -18,7 +19,25 @@ import { AppVersionPicker } from "./AppVersionPicker";
 
 type Summary = Awaited<ReturnType<Window["electronAPI"]["getUpdateStatusSummary"]>>;
 
+/** Updates come from the upstream app, so this build only names its version. */
+function InstalledVersion() {
+	const { t } = useI18n();
+	const [version, setVersion] = useState("");
+	useEffect(() => {
+		void window.electronAPI.getAppVersion().then(setVersion);
+	}, []);
+	return (
+		<p className="text-xs text-muted-foreground">
+			{t("settings.appPreferences.installedVersion", "Installed version")}: {version}
+		</p>
+	);
+}
+
 export function AppUpdateSettings() {
+	return LOCAL_EDITION ? <InstalledVersion /> : <AppUpdateContent />;
+}
+
+function AppUpdateContent() {
 	const { t, locale } = useI18n();
 	const [summary, setSummary] = useState<Summary>();
 	const [version, setVersion] = useState("");

@@ -5,11 +5,16 @@ import { Button } from "@/components/ui/button";
 import { CheckCircleIcon, DownloadSimpleIcon, WarningCircleIcon } from "@/components/ui/icons";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useI18n } from "@/contexts/I18nContext";
+import { LOCAL_EDITION } from "@/lib/edition";
 import styles from "./AppUpdateButton.module.css";
 
 type Payload = Awaited<ReturnType<Window["electronAPI"]["getCurrentUpdateToastPayload"]>>;
 
 export function AppUpdateButton() {
+	return LOCAL_EDITION ? null : <AppUpdateContent />;
+}
+
+function AppUpdateContent() {
 	const { t, locale } = useI18n();
 	const [payload, setPayload] = useState<Payload>(null);
 	const [open, setOpen] = useState(false);

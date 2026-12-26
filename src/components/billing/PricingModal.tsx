@@ -1,3 +1,4 @@
+import { LOCAL_EDITION } from "@/lib/edition";
 import { ClassicPricingModal } from "./ClassicPricingModal";
 import { SplitPricingModal } from "./SplitPricingModal";
 
@@ -14,6 +15,8 @@ export function PricingModal({
 	onSignIn: () => void;
 	design?: UpgradeModalDesign;
 }) {
+	// This build sells nothing, so the upgrade window never opens.
+	if (LOCAL_EDITION) return null;
 	const previewClassic =
 		import.meta.env.DEV &&
 		new URLSearchParams(window.location.search).get("upgradeModal") === "classic";

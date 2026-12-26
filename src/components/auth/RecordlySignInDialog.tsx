@@ -93,7 +93,13 @@ function friendlyAuthError(
 	return ot("signInFailed");
 }
 
-export function RecordlySignInDialog({
+/** Without hosted accounts only the first-run permission pages are shown. */
+export function RecordlySignInDialog(props: Parameters<typeof RecordlySignInContent>[0]) {
+	if (LOCAL_EDITION && !props.onboarding) return null;
+	return <RecordlySignInContent {...props} />;
+}
+
+function RecordlySignInContent({
 	variant = "compact",
 	onboarding = false,
 	preview = false,

@@ -805,6 +805,8 @@ function setupApplicationMenu() {
 function createUpdateMenuItem() {
 	return {
 		label: nativeT("checkUpdates"),
+		// Updates would install the upstream app over this build.
+		visible: false,
 		click: () => void checkForUpdatesFromMenu(getUpdateDialogWindow),
 	};
 }

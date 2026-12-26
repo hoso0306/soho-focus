@@ -1,5 +1,6 @@
 import { SlidingTagList } from "@/components/ui/choice-group";
 import { useI18n as useUiLocale } from "@/contexts/I18nContext";
+import { LOCAL_EDITION } from "@/lib/edition";
 import "./EditorExportMenu.css";
 import { Tag, TagGroup } from "@heroui/react";
 import { motion, useReducedMotion } from "motion/react";
@@ -63,8 +64,10 @@ export function EditorExportMenu(props: Props) {
 	const openPricing = billing?.openPricing;
 	const shareLinkLabel = uiText("ui.createShareLink");
 	const saveToDeviceLabel = uiText("ui.saveToDevice", "Save to device");
-	const { publishDestination: destination, setPublishDestination: setDestination } =
+	const { publishDestination: storedDestination, setPublishDestination: setDestination } =
 		props.exportSettings;
+	// No cloud in this build: always save to this computer.
+	const destination = LOCAL_EDITION ? "local" : storedDestination;
 	const [shareBusy, setShareBusy] = useState(false);
 	const [hasStartedShare, setHasStartedShare] = useState(false);
 	const [shareContainer, setShareContainer] = useState<HTMLDivElement | null>(null);
@@ -359,25 +362,27 @@ export function EditorExportMenu(props: Props) {
 										}}
 									>
 										<SlidingTagList className="flex gap-2">
-											<Tag
-												id="link"
-												textValue={shareLinkLabel}
-												isDisabled={isExporting || shareBusy}
-												className="h-24 flex-1 flex-col justify-center gap-2 rounded-xl border border-foreground/10"
-											>
-												{({ isHovered, isDisabled }) => (
-													<>
-														<PublishLinkIcon
-															hovered={
-																isHovered &&
-																!isDisabled &&
-																!reducedMotion
-															}
-														/>
-														{shareLinkLabel}
-													</>
-												)}
-											</Tag>
+											{!LOCAL_EDITION && (
+												<Tag
+													id="link"
+													textValue={shareLinkLabel}
+													isDisabled={isExporting || shareBusy}
+													className="h-24 flex-1 flex-col justify-center gap-2 rounded-xl border border-foreground/10"
+												>
+													{({ isHovered, isDisabled }) => (
+														<>
+															<PublishLinkIcon
+																hovered={
+																	isHovered &&
+																	!isDisabled &&
+																	!reducedMotion
+																}
+															/>
+															{shareLinkLabel}
+														</>
+													)}
+												</Tag>
+											)}
 											<Tag
 												id="local"
 												textValue={saveToDeviceLabel}

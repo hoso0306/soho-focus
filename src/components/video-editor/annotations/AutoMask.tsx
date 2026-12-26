@@ -2,6 +2,7 @@ import { Checkbox, Label, Modal } from "@heroui/react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useScopedT } from "@/contexts/I18nContext";
+import { LOCAL_EDITION } from "@/lib/edition";
 import type { ClipRegion, CropRegion } from "../types";
 import { type DetectionMode, type MaskMatch, type ScanProgress, scanRecording } from "./detection";
 import { MaskPicker } from "./MaskPicker";
@@ -176,7 +177,9 @@ export function AutoMask({
 							<Button variant="ghost" className="text-danger" onPress={onClose}>
 								{t("maskPicker.cancel", "Cancel")}
 							</Button>
-							{!pending && scanAccess === "upgrade" ? (
+							{!pending &&
+							scanAccess === "upgrade" &&
+							LOCAL_EDITION ? null : !pending && scanAccess === "upgrade" ? (
 								<Button
 									variant="ghost"
 									aria-haspopup="dialog"

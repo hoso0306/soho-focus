@@ -47,7 +47,7 @@ function IconRailTooltip({ label, children }: { label: string; children: ReactNo
 			>
 				{children}
 			</span>
-			<Tooltip.Content triggerRef={triggerRef} placement="left" offset={8} className="z-50">
+			<Tooltip.Content triggerRef={triggerRef} placement="right" offset={8} className="z-50">
 				{label}
 			</Tooltip.Content>
 		</Tooltip>
@@ -115,7 +115,7 @@ export function EditorSidebar({
 		[t, uiText],
 	);
 	return (
-		<div className="col-start-2 row-start-1 flex min-h-0 pr-3">
+		<div className="col-start-1 row-start-1 flex min-h-0 pl-3">
 			<nav
 				aria-label={t("settings.sections.title", "Editor tools")}
 				className="relative z-10 flex w-16 shrink-0 flex-col items-center gap-3 overflow-y-auto py-2.5"

@@ -345,7 +345,7 @@ export function EditorPreviewPanel(props: Props) {
 					}
 				/>
 			)}
-			<div className="editor-preview-panel col-start-1 row-start-1 flex min-h-0 min-w-0 flex-col">
+			<div className="editor-preview-panel col-start-2 row-start-1 flex min-h-0 min-w-0 flex-col">
 				<div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
 					<div
 						className={

@@ -2,9 +2,8 @@ import { Separator } from "@heroui/react";
 import { type FormEvent, type RefObject, useId, useLayoutEffect, useRef } from "react";
 import { useFocusRing } from "react-aria";
 import { UpgradeButton } from "@/components/billing/UpgradeButton";
-import { FeedbackDialog } from "@/components/feedback/FeedbackDialog";
 import { Button } from "@/components/ui/button";
-import { House, ArrowCounterClockwise as Undo2 } from "@/components/ui/icons";
+import { ChatWarning, House, ArrowCounterClockwise as Undo2 } from "@/components/ui/icons";
 import { SlidingHighlight } from "@/components/ui/sliding-highlight";
 import type { useI18n } from "@/contexts/I18nContext";
 import { useI18n as useUiLocale } from "@/contexts/I18nContext";
@@ -234,11 +233,21 @@ export function EditorHeader(props: Props) {
 					</Button>
 				</div>
 				<Separator orientation="vertical" className="h-5 shrink-0 self-center" />
-				<FeedbackDialog
-					showLabel={false}
-					className="h-9 w-9 min-w-9"
-					onSignIn={props.onRequestFeedbackSignIn}
-				/>
+				{/* Display only: the hint says who to contact. */}
+				<span
+					role="img"
+					aria-label="Liên hệ Son Truth"
+					title="Liên hệ Son Truth"
+					className="inline-flex h-9 w-9 min-w-9 cursor-default items-center justify-center"
+				>
+					<ChatWarning className="size-4" aria-hidden="true" />
+				</span>
+				<span
+					title="Phần mềm tối ưu Premium bởi Son Truth"
+					className="cursor-default select-none rounded-full border border-[#c9a25a] px-3 py-1 text-xs font-bold tracking-[0.14em] text-[#d9b36a]"
+				>
+					PREMIUM
+				</span>
 				<EditorExportMenu
 					t={t}
 					videoPlaybackRef={props.videoPlaybackRef}
