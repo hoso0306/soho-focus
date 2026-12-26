@@ -189,5 +189,7 @@
 	"textStyleBubble": "Bubble",
 	"textStyleGlass": "Glass",
 	"textStyleNeon": "Neon",
-	"textStyleStep": "Step number"
+	"textStyleStep": "Step number",
+	"boxRadius": "Background corner radius",
+	"boxOpacity": "Background opacity"
 }

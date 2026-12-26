@@ -1,5 +1,6 @@
 import { splitTypedText } from "@/components/video-editor/annotationTextPresets";
 import type { AnnotationTextStyle } from "@/components/video-editor/types";
+import { splitAlpha } from "./annotationBoxStyle";
 
 type Region = { x: number; y: number; width: number; height: number };
 
@@ -27,10 +28,15 @@ export function drawTextVariant(
 	}
 	const centerX = x + width / 2;
 	const centerY = y + height / 2;
+	// A step number is always a circle.
 	const radius =
-		style.variant === "step" || style.variant === "bubble"
+		style.variant === "step"
 			? height / 2
-			: Math.min(fontSize * 0.35, height / 2);
+			: style.boxRadius !== undefined
+				? (height / 2) * Math.min(1, Math.max(0, style.boxRadius / 100))
+				: style.variant === "bubble"
+					? height / 2
+					: Math.min(fontSize * 0.35, height / 2);
 
 	ctx.save();
 	ctx.beginPath();
@@ -39,16 +45,25 @@ export function drawTextVariant(
 		ctx.shadowColor = style.color;
 		ctx.shadowBlur = fontSize * 0.6;
 	}
-	ctx.fillStyle = style.backgroundColor;
-	ctx.fill();
+	// The tail joins the same path so a see-through bubble has no darker seam.
+	// It runs clockwise like the box, or the overlap would cut a hole.
 	if (style.variant === "bubble") {
 		const tail = region.y + region.height - margin - (y + height);
-		ctx.beginPath();
-		ctx.moveTo(centerX - tail * 0.8, y + height - 1);
+		ctx.moveTo(centerX + tail * 0.8, y + height - 1);
 		ctx.lineTo(centerX, y + height + tail);
-		ctx.lineTo(centerX + tail * 0.8, y + height - 1);
-		ctx.fill();
+		ctx.lineTo(centerX - tail * 0.8, y + height - 1);
+		ctx.closePath();
 	}
+	const outline = ctx.globalAlpha;
+	if (style.boxOpacity === undefined) {
+		ctx.fillStyle = style.backgroundColor;
+	} else {
+		ctx.fillStyle = splitAlpha(style.backgroundColor).color;
+		ctx.globalAlpha = outline * Math.min(1, Math.max(0, style.boxOpacity / 100));
+	}
+	ctx.fill();
+	// Borders and text keep their own strength.
+	ctx.globalAlpha = outline;
 	if (style.variant === "glass" || style.variant === "neon") {
 		ctx.strokeStyle = style.variant === "neon" ? style.color : "rgba(255, 255, 255, 0.9)";
 		ctx.lineWidth = Math.max(1, fontSize * 0.08);

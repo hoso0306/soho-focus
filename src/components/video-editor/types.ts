@@ -640,6 +640,10 @@ export interface AnnotationTextStyle {
 	variant?: "box" | "bubble" | "glass" | "neon" | "step";
 	/** Text and background grow with the region instead of using a fixed size. */
 	fit?: boolean;
+	/** Background corner rounding, 0-100. Unset keeps the variant's own shape. */
+	boxRadius?: number;
+	/** Background opacity, 0-100. Unset keeps the alpha of the background colour. */
+	boxOpacity?: number;
 }
 
 function getDefaultAnnotationFontFamily() {

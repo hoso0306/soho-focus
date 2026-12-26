@@ -189,5 +189,7 @@
 	"textStyleBubble": "Bong bóng",
 	"textStyleGlass": "Kính mờ",
 	"textStyleNeon": "Neon",
-	"textStyleStep": "Số bước"
+	"textStyleStep": "Số bước",
+	"boxRadius": "Bo góc nền",
+	"boxOpacity": "Độ đậm nền"
 }

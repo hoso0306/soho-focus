@@ -28,6 +28,7 @@ import {
 import type { AnnotationRegion } from "@/components/video-editor/types";
 import { useScopedT } from "@/contexts/I18nContext";
 import { type CustomFont } from "@/lib/customFonts";
+import { defaultBoxRadius, splitAlpha } from "@/lib/exporter/annotationBoxStyle";
 
 export const FONT_SIZES = [12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 48, 56, 64, 72, 80, 96, 128];
 
@@ -53,6 +54,14 @@ export function AnnotationTextSettings({
 }: Props) {
 	const t = useScopedT("editor");
 	const te = useScopedT("editing");
+	const { style } = annotation;
+	// Matches what is drawn: decorated text, or fitted text with a background colour.
+	const hasBox = Boolean(
+		style.variant ||
+			(style.fit && style.backgroundColor && style.backgroundColor !== "transparent"),
+	);
+	const radius = style.boxRadius ?? defaultBoxRadius(style);
+	const opacity = style.boxOpacity ?? Math.round(splitAlpha(style.backgroundColor).alpha * 100);
 	return (
 		<div className="space-y-4">
 			<div>
@@ -339,6 +348,41 @@ export function AnnotationTextSettings({
 						/>
 					</div>
 				</div>
+
+				{hasBox && (
+					<div className="space-y-3">
+						{annotation.style.variant !== "step" && (
+							<div>
+								<span className="text-sm font-medium text-foreground mb-2 block">
+									{te("boxRadius", "Background corner radius")}: {radius}%
+								</span>
+								<Slider
+									aria-label={te("boxRadius", "Background corner radius")}
+									value={[radius]}
+									onValueChange={([boxRadius]) => onStyleChange({ boxRadius })}
+									min={0}
+									max={100}
+									step={1}
+									className="w-full"
+								/>
+							</div>
+						)}
+						<div>
+							<span className="text-sm font-medium text-foreground mb-2 block">
+								{te("boxOpacity", "Background opacity")}: {opacity}%
+							</span>
+							<Slider
+								aria-label={te("boxOpacity", "Background opacity")}
+								value={[opacity]}
+								onValueChange={([boxOpacity]) => onStyleChange({ boxOpacity })}
+								min={0}
+								max={100}
+								step={1}
+								className="w-full"
+							/>
+						</div>
+					</div>
+				)}
 			</div>
 		</div>
 	);
