@@ -1,6 +1,9 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
+// The editor's own definitions, so the gallery and the agent stay identical.
+import { TEXT_STYLES } from "../../src/components/video-editor/annotationGalleryItems.ts";
+import { textPresetMotion } from "../../src/components/video-editor/annotationTextPresets.ts";
 import { openLocalFile } from "./localFile.mjs";
 
 const fileName = z
@@ -26,8 +29,25 @@ export const overlays = z
 				type: z.literal("text"),
 				text: z.string().trim().min(1).max(1500),
 				fontSize: z.number().min(8).max(180).default(44),
-				color: color.default("#ffffff"),
+				color: color.optional(),
 				background: color.optional(),
+				look: z
+					.enum(["plain", "box", "bubble", "glass", "neon", "step"])
+					.optional()
+					.describe(
+						"Ready-made text style. Text and background then fill width/height and fontSize is ignored. For step, pass the number as text and use a square area such as width 7, height 12.4.",
+					),
+				effect: z
+					.enum(["slide", "pop", "typing"])
+					.optional()
+					.describe(
+						"Entrance animation with a soft fade out. Typing reveals one letter at a time.",
+					),
+				speed: z.number().min(0.5).max(3).optional().describe("Effect speed, 1 is normal."),
+				cornerRadius: percent
+					.optional()
+					.describe("Background corner rounding, needs look."),
+				backgroundOpacity: percent.optional().describe("Background opacity, needs look."),
 			}),
 			z.strictObject({ ...area, type: z.literal("image"), file: image }),
 		]),
@@ -43,6 +63,22 @@ async function asset(folder, name, limit) {
 	} finally {
 		await f.close();
 	}
+}
+function textStyle(item) {
+	const look = TEXT_STYLES.find((style) => style.id === item.look)?.style;
+	if (!look)
+		return {
+			fontSize: item.fontSize,
+			color: item.color ?? "#ffffff",
+			backgroundColor: item.background ?? "transparent",
+		};
+	return {
+		...look,
+		...(item.color && { color: item.color }),
+		...(item.background && { backgroundColor: item.background }),
+		...(item.cornerRadius !== undefined && { boxRadius: item.cornerRadius }),
+		...(item.backgroundOpacity !== undefined && { boxOpacity: item.backgroundOpacity }),
+	};
 }
 export async function addOverlays(editor, items, media, ProjectError) {
 	const end = editor.clipRegions?.at(-1)?.endMs;
@@ -66,11 +102,13 @@ export async function addOverlays(editor, items, media, ProjectError) {
 		};
 		if (type === "text") {
 			region.textContent = region.content = item.text;
-			region.style = {
-				fontSize: item.fontSize,
-				color: item.color,
-				backgroundColor: item.background ?? "transparent",
-			};
+			region.style = textStyle(item);
+			if (item.effect) {
+				region.motion = {
+					...textPresetMotion(item.effect),
+					...(item.speed && { playbackRate: item.speed }),
+				};
+			}
 		} else {
 			if (!media) throw new ProjectError("Configure a media directory first");
 			const bytes = await asset(media, item.file, 5 * 1024 * 1024);
