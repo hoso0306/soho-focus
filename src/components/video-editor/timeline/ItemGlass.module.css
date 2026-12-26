@@ -449,3 +449,57 @@
 		transition: scale var(--ui-spring);
 	}
 }
+
+.glassYellow.kind_step {
+	--block-fill: #5fd98a;
+	--block-shade: 0 82 40;
+}
+
+.glassYellow.kind_step .blockLabel {
+	color: #14161a;
+}
+
+.glassYellow.kind_keys {
+	--block-fill: #bda0fa;
+	--block-shade: 61 24 140;
+}
+
+.glassYellow.kind_keys .blockLabel {
+	color: #14161a;
+}
+
+.glassYellow.kind_figure {
+	--block-fill: #ff936a;
+	--block-shade: 140 40 0;
+}
+
+.glassYellow.kind_figure .blockLabel {
+	color: #14161a;
+}
+
+.glassYellow.kind_image {
+	--block-fill: #ff97c6;
+	--block-shade: 140 20 80;
+}
+
+.glassYellow.kind_image .blockLabel {
+	color: #14161a;
+}
+
+.glassYellow.kind_logo {
+	--block-fill: #bcc3ce;
+	--block-shade: 40 50 70;
+}
+
+.glassYellow.kind_logo .blockLabel {
+	color: #14161a;
+}
+
+.glassYellow.kind_blur {
+	--block-fill: #55d8ce;
+	--block-shade: 0 80 76;
+}
+
+.glassYellow.kind_blur .blockLabel {
+	color: #14161a;
+}

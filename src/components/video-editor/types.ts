@@ -655,6 +655,8 @@ export function getDefaultCaptionFontFamily() {
 }
 
 export interface AnnotationRegion {
+	/** Added from the recorded shortcut keys. */
+	fromKeys?: boolean;
 	/** Set for the corner logo, which is drawn against the whole video. */
 	pinned?: import("./annotations/logo").PinnedLogo;
 	maskGroup?: import("./annotations/tracking").MaskGroup;

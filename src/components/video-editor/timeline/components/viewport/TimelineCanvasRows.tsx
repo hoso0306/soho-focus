@@ -632,7 +632,7 @@ export const TimelineCanvasRows = memo(function TimelineCanvasRows({
 							}
 							onSelectId={onSelectAnnotation}
 							variant="annotation"
-							annotationType={item.annotationType}
+							annotationKind={item.annotationKind}
 						>
 							{item.label}
 						</Item>

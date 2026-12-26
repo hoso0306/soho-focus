@@ -16,8 +16,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useI18n, useScopedT } from "@/contexts/I18nContext";
 import { cn } from "@/lib/utils";
 import { formatClipSpeedLabel } from "../clipSpeedChange";
-import type { AnnotationType } from "../types";
 import { AnnotationLabel } from "./AnnotationLabel";
+import type { AnnotationKind } from "./annotationKind";
 import { ClipFilmstrip } from "./components/filmstrip/ClipFilmstrip";
 import AudioWaveform from "./components/waveform/AudioWaveform";
 import {
@@ -51,7 +51,7 @@ interface ItemProps {
 	onSelect?: () => void;
 	onDoubleClick?: () => void;
 	onSelectId?: (id: string, extend?: boolean) => void;
-	annotationType?: AnnotationType;
+	annotationKind?: AnnotationKind;
 	zoomDepth?: number;
 	zoomMode?: "auto" | "manual";
 	speedValue?: number;
@@ -100,7 +100,7 @@ export default function Item({
 	onSelect,
 	onDoubleClick,
 	onSelectId,
-	annotationType = "text",
+	annotationKind = "text",
 	zoomDepth = 1,
 	zoomMode = "auto",
 	speedValue,
@@ -422,7 +422,10 @@ export default function Item({
 						? glassStyles.glassDarkGreen
 						: isCaption
 							? glassStyles.glassCaption
-							: glassStyles.glassYellow;
+							: cn(
+									glassStyles.glassYellow,
+									isAnnotation && glassStyles[`kind_${annotationKind}`],
+								);
 
 	const handleSelect = (event: React.PointerEvent) => {
 		if (event.button !== 0 || (event.ctrlKey && navigator.platform.startsWith("Mac"))) return;
@@ -603,7 +606,7 @@ export default function Item({
 					{/* Playback-speed badges remain visible independently of duration. */}
 					{isAnnotation ? (
 						<AnnotationLabel
-							type={annotationType}
+							kind={annotationKind}
 							text={typeof children === "string" ? children : ""}
 							time={timeLabel}
 						/>

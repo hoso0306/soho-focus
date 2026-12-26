@@ -11,6 +11,7 @@ import {
 	getClipSourceEndMs,
 	getClipSourceStartMs,
 } from "../../types";
+import { annotationKind } from "../annotationKind";
 import { CAPTION_ROW_ID, CLIP_ROW_ID, ZOOM_ROW_ID } from "../core/constants";
 import {
 	getAnnotationTrackIndex,
@@ -88,7 +89,7 @@ export function buildTimelineItems(params: {
 		rowId: getAnnotationTrackRowId(region.trackIndex ?? 0),
 		span: { start: region.startMs, end: region.endMs },
 		label: getAnnotationLabel(region),
-		annotationType: region.type,
+		annotationKind: annotationKind(region),
 		variant: "annotation",
 	}));
 

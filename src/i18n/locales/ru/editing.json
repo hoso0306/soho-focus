@@ -239,6 +239,8 @@
 	"keysAdd": "Show pressed keys",
 	"keysAdded": "Shortcuts added",
 	"keysNone": "No new shortcuts in this recording.",
+	"kindStep": "Step",
+	"kindLogo": "Logo",
 	"galleryText": "Text",
 	"galleryShape": "Shapes and masks",
 	"textStylePlain": "Plain",

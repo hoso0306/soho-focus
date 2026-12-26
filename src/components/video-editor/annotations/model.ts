@@ -68,6 +68,7 @@ export function createAnnotation(input: Input, index = 0): AnnotationRegion {
 		},
 		style,
 		trackIndex: track(input.trackIndex),
+		...(input.fromKeys === true && { fromKeys: true }),
 		...(readPinnedLogo(input.pinned) && { pinned: readPinnedLogo(input.pinned) }),
 		zIndex: finite(input.zIndex, index + 1),
 		...(input.figureData || type === "figure"

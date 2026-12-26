@@ -26,6 +26,7 @@ export function keystrokeAnnotations(
 		return [
 			{
 				type: "text" as const,
+				fromKeys: true,
 				content: label,
 				startMs: at,
 				endMs: Math.max(at + 1, Math.min(at + SHOWN_MS, placed[index + 1]?.at ?? Infinity)),
