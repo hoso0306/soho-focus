@@ -3,6 +3,7 @@ import { ChatWarning, Cloud, GearSix, House, Plus } from "@/components/ui/icons"
 import { SlidingHighlight } from "@/components/ui/sliding-highlight";
 import { useI18n as useUiLocale } from "@/contexts/I18nContext";
 import { LOCAL_EDITION } from "@/lib/edition";
+import { SohoInfoButton } from "../SohoInfoButton";
 import { FolderRow } from "./FolderRow";
 import { SidebarCards } from "./SidebarCards";
 
@@ -148,14 +149,14 @@ export function DashboardSidebar({
 				</div>
 				<div className="sliding-highlight-group flex shrink-0 flex-col gap-1">
 					<SlidingHighlight />
-					{/* Display only: the hint says who to contact. */}
-					<div
-						title="Liên hệ Son Truth"
-						className={`${navClass(false)} flex cursor-default items-center [-webkit-app-region:no-drag]`}
+					<SohoInfoButton
+						label={uiText("common.feedback.trigger", "Feedback")}
+						message="Liên hệ Son Truth"
+						className={navClass(false)}
 					>
 						<ChatWarning weight="fill" className="size-[18px]" aria-hidden="true" />
 						{uiText("common.feedback.trigger", "Feedback")}
-					</div>
+					</SohoInfoButton>
 					<Button
 						variant="ghost"
 						className={navClass(section === "settings")}

@@ -13,6 +13,7 @@ import type { useExportDimensions } from "../export/useExportDimensions";
 import type { useExportSession } from "../export/useExportSession";
 import type { useExportSettings } from "../export/useExportSettings";
 import type { useExportStatusViewModel } from "../export/useExportStatusViewModel";
+import { SohoInfoButton } from "../SohoInfoButton";
 import type { useProjectState } from "../state/useProjectState";
 import type { VideoPlaybackRef } from "../VideoPlayback";
 import { AppFrameHeader } from "./AppFrameHeader";
@@ -233,21 +234,21 @@ export function EditorHeader(props: Props) {
 					</Button>
 				</div>
 				<Separator orientation="vertical" className="h-5 shrink-0 self-center" />
-				{/* Display only: the hint says who to contact. */}
-				<span
-					role="img"
-					aria-label="Liên hệ Son Truth"
-					title="Liên hệ Son Truth"
-					className="inline-flex h-9 w-9 min-w-9 cursor-default items-center justify-center [-webkit-app-region:no-drag]"
+				<SohoInfoButton
+					icon
+					label="Liên hệ Son Truth"
+					message="Liên hệ Son Truth"
+					className="h-9 w-9 min-w-9"
 				>
 					<ChatWarning className="size-4" aria-hidden="true" />
-				</span>
-				<span
-					title="Phần mềm tối ưu Premium bởi Son Truth"
-					className="cursor-default select-none [-webkit-app-region:no-drag] rounded-full border border-[#c9a25a] px-3 py-1 text-xs font-bold tracking-[0.14em] text-[#d9b36a]"
+				</SohoInfoButton>
+				<SohoInfoButton
+					label="Premium"
+					message="Phần mềm tối ưu Premium bởi Son Truth"
+					className="h-8 min-w-0 rounded-full border border-[#c9a25a] px-3 text-xs font-bold tracking-[0.14em] text-[#d9b36a]"
 				>
 					PREMIUM
-				</span>
+				</SohoInfoButton>
 				<EditorExportMenu
 					t={t}
 					videoPlaybackRef={props.videoPlaybackRef}
