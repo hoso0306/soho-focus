@@ -34,7 +34,8 @@ function InstalledVersion() {
 }
 
 export function AppUpdateSettings() {
-	return LOCAL_EDITION ? <InstalledVersion /> : <AppUpdateContent />;
+	// Called, not rendered, so the upstream tests still see the full tree.
+	return LOCAL_EDITION ? <InstalledVersion /> : AppUpdateContent();
 }
 
 function AppUpdateContent() {
