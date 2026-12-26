@@ -364,6 +364,7 @@ const TimelineEditor = forwardRef<TimelineEditorHandle, TimelineEditorProps>(
 			setSelectedKeyframeId,
 			selectAllBlocksActive,
 			setSelectAllBlocksActive,
+			selectedAnnotationIds,
 			selectedZoomIds,
 			setSelectedZoomIds,
 			selectZoomIds,
@@ -885,6 +886,7 @@ const TimelineEditor = forwardRef<TimelineEditorHandle, TimelineEditorProps>(
 							selectedCaptionId={selectedCaptionId}
 							selectAllBlocksActive={selectAllBlocksActive}
 							selectedZoomIds={selectedZoomIds}
+							selectedAnnotationIds={selectedAnnotationIds}
 							onSelectZoomIds={selectZoomIds}
 							onClearBlockSelection={clearSelectedBlocks}
 							keyframes={keyframes}

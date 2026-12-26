@@ -427,7 +427,7 @@ export default function Item({
 	const handleSelect = (event: React.PointerEvent) => {
 		if (event.button !== 0 || (event.ctrlKey && navigator.platform.startsWith("Mac"))) return;
 		onSelect?.();
-		onSelectId?.(id, event.shiftKey);
+		onSelectId?.(id, event.shiftKey || event.ctrlKey || event.metaKey);
 	};
 	const previewDisplaySpan = dragPreviewRef.current?.display ?? displaySpan;
 	const safeItemStyle = {

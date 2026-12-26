@@ -53,6 +53,15 @@ export function useTimelineSelection({
 	const [selectAllBlocksActive, setSelectAllBlocksActive] = useState(false);
 	// Zooms picked together with a selection box. One zoom selects normally instead.
 	const [selectedZoomIds, setSelectedZoomIds] = useState<string[]>([]);
+	// Texts picked with Ctrl or Shift. They only count while the selected one is among them.
+	const [pickedTextIds, setPickedTextIds] = useState<string[]>([]);
+	const selectedAnnotationIds = useMemo(
+		() =>
+			selectedAnnotationId && pickedTextIds.includes(selectedAnnotationId)
+				? pickedTextIds.filter((id) => annotationRegions.some((r) => r.id === id))
+				: [],
+		[pickedTextIds, selectedAnnotationId, annotationRegions],
+	);
 	const hasAnyZoomBlocks = useMemo(() => zoomRegions.length > 0, [zoomRegions.length]);
 
 	const addKeyframe = useCallback(() => {
@@ -87,6 +96,7 @@ export function useTimelineSelection({
 		onSelectZoom(null);
 		setSelectAllBlocksActive(false);
 		setSelectedZoomIds([]);
+		setPickedTextIds([]);
 	}, [hasAnyZoomBlocks, onClearZooms, onZoomDelete, onSelectZoom, zoomRegions]);
 
 	const deleteSelectedZoom = useCallback(() => {
@@ -109,6 +119,7 @@ export function useTimelineSelection({
 		onSelectCaption?.(null);
 		setSelectAllBlocksActive(false);
 		setSelectedZoomIds([]);
+		setPickedTextIds([]);
 	}, [
 		clearAllZooms,
 		selectAllBlocksActive,
@@ -130,9 +141,11 @@ export function useTimelineSelection({
 
 	const deleteSelectedAnnotation = useCallback(() => {
 		if (!selectedAnnotationId || !onAnnotationDelete) return;
-		onAnnotationDelete(selectedAnnotationId);
+		const ids = selectedAnnotationIds.length ? selectedAnnotationIds : [selectedAnnotationId];
+		for (const id of ids) onAnnotationDelete(id);
+		setPickedTextIds([]);
 		onSelectAnnotation?.(null);
-	}, [selectedAnnotationId, onAnnotationDelete, onSelectAnnotation]);
+	}, [selectedAnnotationId, selectedAnnotationIds, onAnnotationDelete, onSelectAnnotation]);
 
 	const deleteSelectedAudio = useCallback(() => {
 		if (!selectedAudioId || !onAudioDelete) return;
@@ -154,6 +167,7 @@ export function useTimelineSelection({
 		onSelectCaption?.(null);
 		setSelectAllBlocksActive(false);
 		setSelectedZoomIds([]);
+		setPickedTextIds([]);
 	}, [onSelectZoom, onSelectClip, onSelectAnnotation, onSelectAudio, onSelectCaption]);
 
 	const activateSelectAllZooms = useCallback(() => {
@@ -164,6 +178,7 @@ export function useTimelineSelection({
 		onSelectCaption?.(null);
 		setSelectedKeyframeId(null);
 		setSelectedZoomIds([]);
+		setPickedTextIds([]);
 		setSelectAllBlocksActive(true);
 	}, [onSelectZoom, onSelectClip, onSelectAnnotation, onSelectAudio, onSelectCaption]);
 
@@ -172,6 +187,7 @@ export function useTimelineSelection({
 			setSelectAllBlocksActive(false);
 			setSelectedKeyframeId(null);
 			setSelectedZoomIds([]);
+			setPickedTextIds([]);
 			onSelectZoom(id);
 		},
 		[onSelectZoom],
@@ -195,19 +211,35 @@ export function useTimelineSelection({
 			setSelectAllBlocksActive(false);
 			setSelectedKeyframeId(null);
 			setSelectedZoomIds([]);
+			setPickedTextIds([]);
 			onSelectClip?.(id);
 		},
 		[onSelectClip],
 	);
 
 	const handleSelectAnnotation = useCallback(
-		(id: string | null) => {
+		(id: string | null, extend?: boolean) => {
 			setSelectAllBlocksActive(false);
 			setSelectedKeyframeId(null);
 			setSelectedZoomIds([]);
+			if (id && extend) {
+				const current = selectedAnnotationIds.length
+					? selectedAnnotationIds
+					: selectedAnnotationId
+						? [selectedAnnotationId]
+						: [];
+				const next = current.includes(id)
+					? current.filter((other) => other !== id)
+					: [...current, id];
+				setPickedTextIds(next);
+				onSelectAnnotation?.(next.includes(id) ? id : (next[next.length - 1] ?? null));
+				return;
+			}
+			// Pressing on a member keeps the group, so it can be dragged together.
+			if (!id || !selectedAnnotationIds.includes(id)) setPickedTextIds([]);
 			onSelectAnnotation?.(id);
 		},
-		[onSelectAnnotation],
+		[onSelectAnnotation, selectedAnnotationId, selectedAnnotationIds],
 	);
 
 	const handleSelectAudio = useCallback(
@@ -215,6 +247,7 @@ export function useTimelineSelection({
 			setSelectAllBlocksActive(false);
 			setSelectedKeyframeId(null);
 			setSelectedZoomIds([]);
+			setPickedTextIds([]);
 			onSelectAudio?.(id);
 		},
 		[onSelectAudio],
@@ -225,6 +258,7 @@ export function useTimelineSelection({
 			setSelectAllBlocksActive(false);
 			setSelectedKeyframeId(null);
 			setSelectedZoomIds([]);
+			setPickedTextIds([]);
 			onSelectCaption?.(id);
 		},
 		[onSelectCaption],
@@ -260,6 +294,7 @@ export function useTimelineSelection({
 		setSelectedKeyframeId,
 		selectAllBlocksActive,
 		setSelectAllBlocksActive,
+		selectedAnnotationIds,
 		selectedZoomIds,
 		setSelectedZoomIds,
 		selectZoomIds,

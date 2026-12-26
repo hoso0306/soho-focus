@@ -49,6 +49,7 @@ export const TimelineCanvasRows = memo(function TimelineCanvasRows({
 	playheadMsRef,
 	selectAllBlocksActive,
 	selectedZoomIds,
+	selectedAnnotationIds,
 	onSelectZoomIds,
 	selectedZoomId,
 	selectedClipId,
@@ -625,7 +626,10 @@ export const TimelineCanvasRows = memo(function TimelineCanvasRows({
 							key={item.id}
 							rowId={item.rowId}
 							span={item.span}
-							isSelected={item.id === selectedAnnotationId}
+							isSelected={
+								item.id === selectedAnnotationId ||
+								(selectedAnnotationIds?.includes(item.id) ?? false)
+							}
 							onSelectId={onSelectAnnotation}
 							variant="annotation"
 							annotationType={item.annotationType}

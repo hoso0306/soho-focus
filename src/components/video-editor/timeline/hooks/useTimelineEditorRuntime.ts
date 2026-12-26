@@ -15,6 +15,7 @@ import type {
 } from "../../types";
 import type { ClipSequenceSpan, TimelineShortcutBindings } from "../core/timelineTypes";
 import type { ZoomPresentationOptions } from "../core/zoomPresentation";
+import { groupShift } from "../groupShift";
 import type { TimelineEditorHandle } from "../TimelineEditor";
 import { useTimelineAudioActions } from "./actions/useTimelineAudioActions";
 import { useTimelineCaptionActions } from "./actions/useTimelineCaptionActions";
@@ -142,6 +143,7 @@ export function useTimelineEditorRuntime({
 		setSelectedKeyframeId,
 		selectAllBlocksActive,
 		setSelectAllBlocksActive,
+		selectedAnnotationIds,
 		selectedZoomIds,
 		setSelectedZoomIds,
 		selectZoomIds,
@@ -201,6 +203,24 @@ export function useTimelineEditorRuntime({
 		onAudioSpanChange,
 	});
 
+	const moveAnnotation = useCallback(
+		(id: string, span: Span, trackIndex?: number) => {
+			const moved = groupShift(annotationRegions, selectedAnnotationIds, id, span, totalMs);
+			if (!moved.length) {
+				onAnnotationSpanChange?.(id, span, trackIndex);
+				return;
+			}
+			// React batches these, so one undo puts the whole group back.
+			for (const item of moved) {
+				onAnnotationSpanChange?.(
+					item.id,
+					{ start: item.start, end: item.end },
+					item.id === id ? trackIndex : undefined,
+				);
+			}
+		},
+		[annotationRegions, selectedAnnotationIds, totalMs, onAnnotationSpanChange],
+	);
 	const {
 		hasOverlap,
 		timelineItems,
@@ -218,7 +238,7 @@ export function useTimelineEditorRuntime({
 		onZoomSpanChange,
 		onTrimSpanChange,
 		onClipSpanChange,
-		onAnnotationSpanChange,
+		onAnnotationSpanChange: moveAnnotation,
 		onSpeedSpanChange,
 		onAudioSpanChange,
 		onCaptionSpanChange,
@@ -378,6 +398,7 @@ export function useTimelineEditorRuntime({
 		setSelectedKeyframeId,
 		selectAllBlocksActive,
 		setSelectAllBlocksActive,
+		selectedAnnotationIds,
 		selectedZoomIds,
 		setSelectedZoomIds,
 		selectZoomIds,

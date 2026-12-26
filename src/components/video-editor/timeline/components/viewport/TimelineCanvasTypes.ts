@@ -33,6 +33,7 @@ export interface TimelineCanvasProps {
 	selectedCaptionId?: string | null;
 	selectAllBlocksActive?: boolean;
 	selectedZoomIds?: readonly string[];
+	selectedAnnotationIds?: readonly string[];
 	onSelectZoomIds?: (ids: string[]) => void;
 	onClearBlockSelection?: () => void;
 	keyframes?: { id: string; time: number }[];
@@ -53,6 +54,7 @@ export interface TimelineCanvasRowsProps {
 	playheadMsRef: RefObject<number>;
 	selectAllBlocksActive: boolean;
 	selectedZoomIds?: readonly string[];
+	selectedAnnotationIds?: readonly string[];
 	onSelectZoomIds?: (ids: string[]) => void;
 	selectedZoomId: string | null;
 	selectedClipId?: string | null;

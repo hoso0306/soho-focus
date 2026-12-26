@@ -46,6 +46,7 @@ export default function TimelineCanvas({
 	selectedCaptionId,
 	selectAllBlocksActive = false,
 	selectedZoomIds,
+	selectedAnnotationIds,
 	onSelectZoomIds,
 	onClearBlockSelection,
 	keyframes = [],
@@ -332,6 +333,7 @@ export default function TimelineCanvas({
 					playheadMsRef={playheadMsRef}
 					selectAllBlocksActive={selectAllBlocksActive}
 					selectedZoomIds={selectedZoomIds}
+					selectedAnnotationIds={selectedAnnotationIds}
 					onSelectZoomIds={onSelectZoomIds}
 					selectedZoomId={selectedZoomId}
 					selectedClipId={selectedClipId}
