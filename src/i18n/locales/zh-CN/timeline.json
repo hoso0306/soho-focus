@@ -1,4 +1,5 @@
 {
+	"scrollbar": "滚动时间轴",
 	"zoom": {
 		"selectedOne": "已选中 1 个缩放区段",
 		"selectedCount": "已选中 {{count}} 个缩放区段",

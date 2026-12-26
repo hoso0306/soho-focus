@@ -59,6 +59,7 @@ import {
 	type TimelineMenuAction,
 	type TimelineMenuHistory,
 } from "./TimelineContextMenu";
+import { TimelineScrollbar } from "./TimelineScrollbar";
 
 export interface TimelineEditorProps {
 	history?: TimelineMenuHistory;
@@ -785,6 +786,7 @@ const TimelineEditor = forwardRef<TimelineEditorHandle, TimelineEditorProps>(
 				)}
 				<div
 					ref={timelineContainerRef}
+					id="timeline-scroll"
 					data-testid="timeline-scroll"
 					style={{ outline: "none", boxShadow: "none" }}
 					className="timeline-scroll flex-1 min-h-0 overflow-x-hidden overflow-y-auto bg-transparent relative px-(--timeline-inline-padding) [--timeline-inline-padding:calc(var(--spacing)*3)]"
@@ -897,6 +899,12 @@ const TimelineEditor = forwardRef<TimelineEditorHandle, TimelineEditorProps>(
 						/>
 					</TimelineWrapper>
 				</div>
+				<TimelineScrollbar
+					label={t("timeline.scrollbar", "Scroll timeline")}
+					range={clampedRange}
+					totalMs={totalMs}
+					onRangeChange={setRange}
+				/>
 				<TimelineContextMenu
 					menu={contextMenu}
 					label={t("timeline.actions", "Timeline actions")}

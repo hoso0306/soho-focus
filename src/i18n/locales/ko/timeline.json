@@ -1,4 +1,5 @@
 {
+	"scrollbar": "타임라인 스크롤",
 	"zoom": {
 		"selectedOne": "확대 구간 1개 선택됨",
 		"selectedCount": "확대 구간 {{count}}개 선택됨",

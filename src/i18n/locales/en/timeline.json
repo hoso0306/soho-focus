@@ -1,4 +1,5 @@
 {
+	"scrollbar": "Scroll timeline",
 	"zoom": {
 		"applyAutoZooms": "Apply auto zooms",
 		"cannotPlace": "Cannot place zoom here",

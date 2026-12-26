@@ -50,6 +50,7 @@ import { EditorLoadingSkeleton } from "./EditorLoadingSkeleton";
 import { EditorPreviewPanel } from "./EditorPreviewPanel";
 import { EditorSidebar } from "./EditorSidebar";
 import { EditorTimelinePanel } from "./EditorTimelinePanel";
+import { installIconHints } from "./iconHints";
 import { ProjectLoadError } from "./ProjectLoadError";
 import { ProjectLoadingStatus } from "./ProjectLoadingStatus";
 
@@ -81,6 +82,7 @@ type Props = {
 };
 
 export function EditorShell(props: Props) {
+	useEffect(() => installIconHints(document), []);
 	const addMenuTriggerRef = useRef<HTMLButtonElement>(null);
 	const [timelineZoomPosition, setTimelineZoomPosition] = useState<number | null>(null);
 	const [onboardingRequest, setOnboardingRequest] = useState(0);

@@ -1,4 +1,5 @@
 {
+	"scrollbar": "捲動時間軸",
 	"zoom": {
 		"selectedOne": "已選取 1 個縮放片段",
 		"selectedCount": "已選取 {{count}} 個縮放片段",

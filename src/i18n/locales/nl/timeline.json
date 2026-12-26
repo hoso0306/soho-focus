@@ -1,4 +1,5 @@
 {
+	"scrollbar": "Tijdlijn schuiven",
 	"zoom": {
 		"selectedOne": "1 zoom geselecteerd",
 		"selectedCount": "{{count}} zooms geselecteerd",

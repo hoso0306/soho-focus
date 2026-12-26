@@ -1,4 +1,5 @@
 {
+	"scrollbar": "Rolar linha do tempo",
 	"zoom": {
 		"selectedOne": "1 zoom selecionado",
 		"selectedCount": "{{count}} zooms selecionados",

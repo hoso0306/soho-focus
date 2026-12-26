@@ -1,4 +1,5 @@
 {
+	"scrollbar": "タイムラインをスクロール",
 	"zoom": {
 		"selectedOne": "ズームを1件選択中",
 		"selectedCount": "ズームを{{count}}件選択中",

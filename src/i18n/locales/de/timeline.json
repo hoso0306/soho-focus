@@ -1,4 +1,5 @@
 {
+	"scrollbar": "Zeitleiste verschieben",
 	"zoom": {
 		"selectedOne": "1 Zoom ausgewählt",
 		"selectedCount": "{{count}} Zooms ausgewählt",
