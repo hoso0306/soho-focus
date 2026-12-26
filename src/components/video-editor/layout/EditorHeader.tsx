@@ -238,13 +238,13 @@ export function EditorHeader(props: Props) {
 					role="img"
 					aria-label="Liên hệ Son Truth"
 					title="Liên hệ Son Truth"
-					className="inline-flex h-9 w-9 min-w-9 cursor-default items-center justify-center"
+					className="inline-flex h-9 w-9 min-w-9 cursor-default items-center justify-center [-webkit-app-region:no-drag]"
 				>
 					<ChatWarning className="size-4" aria-hidden="true" />
 				</span>
 				<span
 					title="Phần mềm tối ưu Premium bởi Son Truth"
-					className="cursor-default select-none rounded-full border border-[#c9a25a] px-3 py-1 text-xs font-bold tracking-[0.14em] text-[#d9b36a]"
+					className="cursor-default select-none [-webkit-app-region:no-drag] rounded-full border border-[#c9a25a] px-3 py-1 text-xs font-bold tracking-[0.14em] text-[#d9b36a]"
 				>
 					PREMIUM
 				</span>

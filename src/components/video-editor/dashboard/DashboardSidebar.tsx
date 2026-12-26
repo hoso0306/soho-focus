@@ -1,5 +1,3 @@
-import { useState } from "react";
-import { FeedbackDialog } from "@/components/feedback/FeedbackDialog";
 import { Button } from "@/components/ui/button";
 import { ChatWarning, Cloud, GearSix, House, Plus } from "@/components/ui/icons";
 import { SlidingHighlight } from "@/components/ui/sliding-highlight";
@@ -39,7 +37,6 @@ export function DashboardSidebar({
 	| "authToken"
 >) {
 	const { t: uiText } = useUiLocale();
-	const [feedbackOpen, setFeedbackOpen] = useState(false);
 	return (
 		<>
 			<aside
@@ -151,14 +148,14 @@ export function DashboardSidebar({
 				</div>
 				<div className="sliding-highlight-group flex shrink-0 flex-col gap-1">
 					<SlidingHighlight />
-					<Button
-						variant="ghost"
-						className={navClass(false)}
-						onClick={() => setFeedbackOpen(true)}
+					{/* Display only: the hint says who to contact. */}
+					<div
+						title="Liên hệ Son Truth"
+						className={`${navClass(false)} flex cursor-default items-center [-webkit-app-region:no-drag]`}
 					>
 						<ChatWarning weight="fill" className="size-[18px]" aria-hidden="true" />
 						{uiText("common.feedback.trigger", "Feedback")}
-					</Button>
+					</div>
 					<Button
 						variant="ghost"
 						className={navClass(section === "settings")}
@@ -170,12 +167,6 @@ export function DashboardSidebar({
 					</Button>
 				</div>
 			</aside>
-			<FeedbackDialog
-				hideTrigger
-				open={feedbackOpen}
-				onOpenChange={setFeedbackOpen}
-				onSignIn={onSignIn}
-			/>
 		</>
 	);
 }
