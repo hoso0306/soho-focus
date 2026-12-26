@@ -33,6 +33,7 @@ import {
 } from "../state";
 import type { CursorInteractionType, CursorTelemetryPoint, CursorVisualType } from "../types";
 import { getScreen, getTelemetryPathForVideo } from "../utils";
+import { clearRecordedKeys, persistRecordedKeys } from "./keys";
 
 let activeRecordingZoomMarkers: CursorTelemetryPoint[] = [];
 
@@ -121,6 +122,7 @@ export function stopCursorCapture() {
 export function clearActiveCursorTelemetry() {
 	setActiveCursorSamples([]);
 	activeRecordingZoomMarkers = [];
+	clearRecordedKeys();
 }
 
 let lastResumeMs = 0;
@@ -419,6 +421,7 @@ export function snapshotBrowserCursor() {
 }
 export async function persistPendingCursorTelemetry(videoPath: string) {
 	const snapshot = pendingCursorSamples;
+	await persistRecordedKeys(videoPath);
 	await persistCursorSnapshot(videoPath, snapshot);
 	if (snapshot === pendingCursorSamples) setPendingCursorSamples([]);
 }

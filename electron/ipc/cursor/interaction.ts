@@ -20,6 +20,7 @@ import type {
 	UiohookLike,
 	UiohookModuleNamespace,
 } from "../types";
+import { ALT_RIGHT, addRecordedKey, type KeyEvent, shortcutLabel } from "./keys";
 import {
 	isLinuxWaylandPointerCaptureAvailable,
 	startLinuxWaylandPointerCapture,
@@ -383,6 +384,24 @@ export async function startInteractionCapture() {
 			});
 		};
 
+		let altGr = false;
+		const onKeyDown = (event: HookMouseEvent) => {
+			const key = event as unknown as KeyEvent;
+			if (key.keycode === ALT_RIGHT) altGr = true;
+			if (!isCursorCaptureActive || isCursorCapturePaused()) return;
+			const label = shortcutLabel(key, altGr);
+			if (label) addRecordedKey(getCursorCaptureElapsedMs(), label);
+		};
+		const onKeyUp = (event: HookMouseEvent) => {
+			const key = event as unknown as KeyEvent;
+			if (key.keycode === ALT_RIGHT) altGr = false;
+		};
+
+		// Windows only for now.
+		if (process.platform === "win32") {
+			hook.on("keydown", onKeyDown);
+			hook.on("keyup", onKeyUp);
+		}
 		hook.on("mousedown", onMouseDown);
 		hook.on("mouseup", onMouseUp);
 		if (process.platform === "linux") {
@@ -392,12 +411,16 @@ export async function startInteractionCapture() {
 		setInteractionCaptureCleanup(() => {
 			try {
 				if (typeof hook.off === "function") {
+					hook.off("keydown", onKeyDown);
+					hook.off("keyup", onKeyUp);
 					hook.off("mousedown", onMouseDown);
 					hook.off("mouseup", onMouseUp);
 					if (process.platform === "linux") {
 						hook.off("mousemove", onMouseMove);
 					}
 				} else if (typeof hook.removeListener === "function") {
+					hook.removeListener("keydown", onKeyDown);
+					hook.removeListener("keyup", onKeyUp);
 					hook.removeListener("mousedown", onMouseDown);
 					hook.removeListener("mouseup", onMouseUp);
 					if (process.platform === "linux") {

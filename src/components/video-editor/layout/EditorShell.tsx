@@ -8,11 +8,13 @@ import { PricingModal } from "@/components/billing/PricingModal";
 import { AccountProfileContext } from "@/components/ui/account-avatar";
 import { Button } from "@/components/ui/button";
 import { LoadingTransition } from "@/components/ui/loading-transition";
-import { Toaster } from "@/components/ui/toast";
+import { Toaster, toast } from "@/components/ui/toast";
 import type { useI18n } from "@/contexts/I18nContext";
+import { useScopedT } from "@/contexts/I18nContext";
 import { getStartupView } from "@/lib/startupView";
 import { RECORDING_DRAG_TYPE } from "@/types/recordingLibrary";
 import type { AnnotationInsert } from "../annotationGalleryItems";
+import { keystrokeAnnotations } from "../annotations/keystrokes";
 import { getProjectShareRevision } from "../cloud/projectShareLinks";
 import { DashboardSettingsContext } from "../dashboard/DashboardSettings";
 import { HomeLoadingSkeleton } from "../dashboard/HomeLoadingSkeleton";
@@ -289,6 +291,7 @@ export function EditorShell(props: Props) {
 		};
 		ui.timelineRef.current?.addAnnotation(0, type, region);
 	};
+	const te = useScopedT("editing");
 	const addLogo = ({ content, logo }: LogoInsert) => {
 		// One logo at a time: a new one replaces the old.
 		for (const region of timeline.annotationRegions.filter((r) => r.pinned))
@@ -305,6 +308,14 @@ export function EditorShell(props: Props) {
 			imageContent: content,
 			pinned: logo,
 		});
+	};
+	const addKeystrokes = async () => {
+		const keys = await window.electronAPI.getRecordedKeys(project.videoSourcePath ?? undefined);
+		const added = annotationCommands.addKeystrokes(
+			keystrokeAnnotations(keys, timeline.clipRegions, timeline.annotationRegions),
+		);
+		if (added) toast.success(`${te("keysAdded", "Shortcuts added")}: ${added}`);
+		else toast.info(te("keysNone", "No new shortcuts in this recording."));
 	};
 	const wasImporting = useRef(false);
 	useEffect(() => {
@@ -641,6 +652,7 @@ export function EditorShell(props: Props) {
 								canAnnotate={Boolean(project.videoPath) && ui.isPreviewReady}
 								onAddAnnotation={addAnnotationFromGallery}
 								onAddLogo={addLogo}
+								onAddKeys={() => void addKeystrokes()}
 								panelContent={
 									library.open ? (
 										<RecordingLibraryPanel

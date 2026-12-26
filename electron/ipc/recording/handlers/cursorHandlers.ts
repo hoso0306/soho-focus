@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import { type IpcMainInvokeEvent, ipcMain } from "electron";
 import { isTrustedRenderer } from "../../../trustedRenderer";
+import { readRecordedKeys } from "../../cursor/keys";
 import {
 	normalizeCursorTelemetrySamples,
 	pauseCursorCaptureAtBoundary,
@@ -65,6 +66,12 @@ export function registerCursorHandlers() {
 		resumeCursorCapture(normalizeRendererTimestampMs(resumedAtMs));
 		sampleCursorPoint();
 		return { success: true };
+	});
+
+	ipcMain.handle("get-recorded-keys", async (event, videoPath?: unknown) => {
+		assertTrustedCursorCaller(event);
+		const resolved = resolveTargetVideoPath(videoPath);
+		return resolved.valid && resolved.path ? readRecordedKeys(resolved.path) : [];
 	});
 
 	ipcMain.handle("get-cursor-telemetry", async (event, videoPath?: unknown) => {

@@ -769,6 +769,9 @@ contextBridge.exposeInMainWorld("electronAPI", {
 	scanMaskRegions: (request: import("./ipc/register/visionMasks").ScanRequest) =>
 		ipcRenderer.invoke("scan-mask-regions", request),
 	cancelMaskTracking: () => ipcRenderer.invoke("cancel-mask-tracking"),
+	getRecordedKeys: (videoPath?: string) => {
+		return ipcRenderer.invoke("get-recorded-keys", videoPath);
+	},
 	getCursorTelemetry: (videoPath?: string) => {
 		return ipcRenderer.invoke("get-cursor-telemetry", videoPath);
 	},

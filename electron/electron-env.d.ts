@@ -737,6 +737,7 @@ interface Window {
 			request: import("./ipc/register/visionMasks").ScanRequest,
 		) => Promise<import("./ipc/register/visionMasks").ScanFrame[]>;
 		cancelMaskTracking: () => Promise<void>;
+		getRecordedKeys: (videoPath?: string) => Promise<{ timeMs: number; label: string }[]>;
 		getCursorTelemetry: (videoPath?: string) => Promise<{
 			success: boolean;
 			samples: CursorTelemetryPoint[];

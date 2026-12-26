@@ -75,6 +75,7 @@ export function useAnnotationRegionCommands({
 					},
 				]);
 			},
+			addKeystrokes: (inputs: Parameters<typeof insert>[0]) => insert(inputs).length,
 			duplicateAnnotation(
 				region: AnnotationRegion,
 				span: Pick<AnnotationRegion, "startMs" | "endMs">,

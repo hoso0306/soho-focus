@@ -11,6 +11,7 @@ type Props = {
 	disabled: boolean;
 	onAdd: (type: AnnotationType, insert: AnnotationInsert) => void;
 	onAddLogo?: (insert: LogoInsert) => void;
+	onAddKeys?: () => void;
 };
 
 function Tile({
@@ -40,7 +41,7 @@ function Tile({
 
 const SAMPLE: CSSProperties = { fontSize: 13, fontWeight: 700, padding: "3px 10px" };
 
-export function AnnotationGallery({ disabled, onAdd, onAddLogo }: Props) {
+export function AnnotationGallery({ disabled, onAdd, onAddLogo, onAddKeys }: Props) {
 	const te = useScopedT("editing");
 	const t = useScopedT("editor");
 	const presets = useTextPresets();
@@ -136,6 +137,26 @@ export function AnnotationGallery({ disabled, onAdd, onAddLogo }: Props) {
 					</Tile>
 				</div>
 			</section>
+			{onAddKeys && (
+				<section className="space-y-2">
+					<h3 className="text-sm font-medium">{te("keysTitle", "Pressed keys")}</h3>
+					<p className="text-xs text-muted-foreground">
+						{te(
+							"keysHint",
+							"Shortcuts only, never what you type. New recordings only.",
+						)}
+					</p>
+					<Button
+						variant="outline"
+						size="sm"
+						className="w-full"
+						disabled={disabled}
+						onClick={onAddKeys}
+					>
+						{te("keysAdd", "Show pressed keys")}
+					</Button>
+				</section>
+			)}
 			{onAddLogo && <LogoSection disabled={disabled} onAdd={onAddLogo} />}
 		</div>
 	);

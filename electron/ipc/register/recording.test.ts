@@ -200,6 +200,7 @@ describe("recording IPC composition", () => {
 				"discard-recording-file-stream",
 				"get-cursor-telemetry",
 				"get-last-native-capture-diagnostics",
+				"get-recorded-keys",
 				"get-recorded-video-path",
 				"get-system-cursor-assets",
 				"get-video-audio-fallback-paths",
