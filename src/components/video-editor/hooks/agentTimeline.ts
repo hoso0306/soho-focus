@@ -1,4 +1,5 @@
 import { flushSync } from "react-dom";
+import { stackAnnotations } from "../annotations/model";
 import { packClipSequence, rippleRegionAnchors, rippleRegions } from "../clipSequence";
 import { changeClipSpeed } from "../clipSpanChange";
 import type { EditorHistorySnapshot } from "../editorHistory";
@@ -344,7 +345,7 @@ export function planStep(t: Draft, editing: TimelineInput["editing"], e: Planned
 				position: { x, y },
 				size: { width, height },
 				style: { ...DEFAULT_ANNOTATION_STYLE },
-				trackIndex: layer,
+				trackIndex: 0,
 				zIndex: layer + 1,
 				...(e.op === "arrow"
 					? {
@@ -361,7 +362,10 @@ export function planStep(t: Draft, editing: TimelineInput["editing"], e: Planned
 							blurIntensity: e.op === "blur" ? e.strength : 100,
 						}),
 			};
-			t.annotationRegions = [...t.annotationRegions, region];
+			t.annotationRegions = [
+				...t.annotationRegions,
+				...stackAnnotations(t.annotationRegions, [region]),
+			];
 			return applied(id);
 		}
 		case "add_audio":

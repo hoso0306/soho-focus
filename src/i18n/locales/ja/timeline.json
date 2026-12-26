@@ -33,7 +33,8 @@
 	"annotation": {
 		"label": "注釈",
 		"image": "画像",
-		"addAnnotation": "注釈を追加 (A)"
+		"addAnnotation": "注釈を追加 (A)",
+		"packRows": "行をまとめる"
 	},
 	"audio": {
 		"label": "音声"

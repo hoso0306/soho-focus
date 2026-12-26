@@ -37,7 +37,8 @@
 	"annotation": {
 		"label": "Аннотация",
 		"image": "Изображение",
-		"addAnnotation": "Добавить аннотацию (A)"
+		"addAnnotation": "Добавить аннотацию (A)",
+		"packRows": "Уплотнить строки"
 	},
 	"audio": {
 		"label": "Аудио"

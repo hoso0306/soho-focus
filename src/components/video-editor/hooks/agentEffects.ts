@@ -1,5 +1,6 @@
 import { flushSync } from "react-dom";
 import { type AnnotationMotion, normalizeAnnotationMotion } from "../annotationMotion";
+import { stackAnnotations } from "../annotations/model";
 import {
 	type AnnotationRegion,
 	DEFAULT_ANNOTATION_STYLE,
@@ -161,11 +162,13 @@ export function agentEffects(
 			position: { x, y },
 			size: { width, height },
 			style: { ...DEFAULT_ANNOTATION_STYLE },
-			trackIndex: layer,
+			trackIndex: 0,
 			zIndex: layer + 1,
 			motion,
 		};
-		flushSync(() => t.setAnnotationRegions([...regions, region]));
+		flushSync(() =>
+			t.setAnnotationRegions([...regions, ...stackAnnotations(regions, [region])]),
+		);
 		nextLayer.current = Math.max(nextLayer.current, layer + 2);
 		return { applied: edit.op, id };
 	}

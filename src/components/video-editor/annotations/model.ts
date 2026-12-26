@@ -104,6 +104,46 @@ export function nextAnnotationLayer(regions: readonly AnnotationRegion[]) {
 	return regions.reduce((max, r) => Math.max(max, r.zIndex, (r.trackIndex ?? 0) + 1), 0);
 }
 
+type Row = Pick<AnnotationRegion, "startMs" | "endMs" | "trackIndex">;
+
+/** Gives each new item the first timeline row, from its own downwards, that is free for its time. */
+export function stackAnnotations<T extends Row>(
+	existing: readonly Row[],
+	added: readonly T[],
+): T[] {
+	const taken: Row[] = [...existing];
+	return added.map((region) => {
+		let trackIndex = region.trackIndex ?? 0;
+		while (
+			taken.some(
+				(other) =>
+					(other.trackIndex ?? 0) === trackIndex &&
+					other.startMs < region.endMs &&
+					region.startMs < other.endMs,
+			)
+		)
+			trackIndex++;
+		const placed = { ...region, trackIndex };
+		taken.push(placed);
+		return placed;
+	});
+}
+
+/** Moves every item onto as few rows as possible. Time and layer order stay as they were. */
+export function packAnnotationRows(regions: AnnotationRegion[]): AnnotationRegion[] {
+	const order = [...regions].sort(
+		(a, b) => a.startMs - b.startMs || (a.trackIndex ?? 0) - (b.trackIndex ?? 0),
+	);
+	const rows = new Map(
+		stackAnnotations(
+			[],
+			order.map((r) => ({ id: r.id, startMs: r.startMs, endMs: r.endMs, trackIndex: 0 })),
+		).map((r) => [r.id, r.trackIndex]),
+	);
+	if (regions.every((r) => (r.trackIndex ?? 0) === rows.get(r.id))) return regions;
+	return regions.map((r) => ({ ...r, trackIndex: rows.get(r.id) }));
+}
+
 export type AnnotationEdit =
 	| { op: "type"; type: AnnotationType; placeholder: string }
 	| { op: "span"; start: number; end: number; trackIndex?: number }
@@ -217,6 +257,7 @@ function editRegion(r: AnnotationRegion, edit: AnnotationEdit): AnnotationRegion
 
 export type AnnotationCommand =
 	| { op: "insert"; regions: AnnotationRegion[] }
+	| { op: "pack" }
 	| { op: "delete"; id: string }
 	| { op: "clear-masks" }
 	| { op: "edit"; id: string; edit: AnnotationEdit };
@@ -231,8 +272,9 @@ export function applyAnnotationCommand(
 			if (!id || ids.has(id)) throw new Error("Duplicate or empty annotation ID");
 			ids.add(id);
 		}
-		return [...regions, ...command.regions];
+		return [...regions, ...stackAnnotations(regions, command.regions)];
 	}
+	if (command.op === "pack") return packAnnotationRows(regions);
 	if (command.op === "clear-masks") {
 		const kept = regions.filter((r) => r.type !== "blur");
 		return kept.length === regions.length ? regions : kept;
@@ -269,7 +311,7 @@ export function appendOverlays(
 		throw new Error("Invalid overlay interval.");
 	const layer = nextAnnotationLayer(regions);
 	const added = inputs.map((input, index) =>
-		createAnnotation({ ...input, zIndex: layer + index + 1, trackIndex: layer + index }),
+		createAnnotation({ ...input, zIndex: layer + index + 1, trackIndex: 0 }),
 	);
 	return applyAnnotationCommand(regions, { op: "insert", regions: added });
 }

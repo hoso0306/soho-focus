@@ -1,3 +1,4 @@
+import { stackAnnotations } from "../annotations/model";
 import { planClipMerge } from "../clipMerge";
 import {
 	packClipSequence,
@@ -90,7 +91,10 @@ function plan(draft: Draft, step: Step, { editing, motion }: TimelineInput) {
 			);
 			draft.annotationRegions = [
 				...draft.annotationRegions,
-				...added.map((a, i) => ({ ...a, zIndex: layer + i + 1, trackIndex: layer + i })),
+				...stackAnnotations(
+					draft.annotationRegions,
+					added.map((a, i) => ({ ...a, zIndex: layer + i + 1, trackIndex: 0 })),
+				),
 			];
 			return;
 		}

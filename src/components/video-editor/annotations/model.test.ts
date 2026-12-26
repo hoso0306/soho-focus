@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { AnnotationRegion } from "../types";
 
 import {
@@ -96,4 +96,31 @@ it("clears all masks in one action without changing other annotations", () => {
 	expect(next.regions).toEqual([title, graphic]);
 	expect(next.selected).toBeNull();
 	expect(reduceAnnotations(next, { op: "clear-masks" })).toBe(next);
+});
+
+describe("timeline rows", () => {
+	const item = (id: string, startMs: number, endMs: number, trackIndex = 0) =>
+		createAnnotation({ id, startMs, endMs, trackIndex, zIndex: trackIndex + 1 });
+
+	it("puts a new item on the first free row", () => {
+		const existing = [item("a", 0, 1000)];
+		const next = applyAnnotationCommand(existing, {
+			op: "insert",
+			regions: [item("b", 2000, 3000), item("c", 500, 900), item("d", 1000, 2000)],
+		});
+		expect(next.map((r) => r.trackIndex)).toEqual([0, 0, 1, 0]);
+	});
+
+	it("packs a staircase into as few rows as possible without changing layers", () => {
+		const stairs = [
+			item("a", 0, 1000, 0),
+			item("b", 2000, 3000, 1),
+			item("c", 500, 1500, 2),
+			item("d", 4000, 5000, 3),
+		];
+		const packed = applyAnnotationCommand(stairs, { op: "pack" });
+		expect(packed.map((r) => r.trackIndex)).toEqual([0, 0, 1, 0]);
+		expect(packed.map((r) => r.zIndex)).toEqual(stairs.map((r) => r.zIndex));
+		expect(applyAnnotationCommand(packed, { op: "pack" })).toBe(packed);
+	});
 });

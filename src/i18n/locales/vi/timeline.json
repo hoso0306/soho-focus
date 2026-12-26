@@ -33,7 +33,8 @@
 	"annotation": {
 		"label": "Chú thích",
 		"image": "Hình ảnh",
-		"addAnnotation": "Thêm chú thích (A)"
+		"addAnnotation": "Thêm chú thích (A)",
+		"packRows": "Dồn hàng chữ"
 	},
 	"audio": {
 		"label": "Âm thanh"

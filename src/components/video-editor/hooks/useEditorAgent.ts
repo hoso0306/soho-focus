@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import { flushSync } from "react-dom";
 import { BUILT_IN_WALLPAPERS } from "@/lib/wallpapers";
 import type { CheckpointRequest } from "@/shared/editorAgent";
+import { stackAnnotations } from "../annotations/model";
 import type { CommitTranscription } from "../captions/useAutoCaptionController";
 import type { useEditorExportController } from "../export/useEditorExportController";
 import type { useVideoEditorPresets } from "../presets/useVideoEditorPresets";
@@ -551,11 +552,14 @@ export function useEditorAgent({
 							return apply(() => {
 								t.setAnnotationRegions([
 									...t.annotationRegions,
-									...added.map((r, i) => ({
-										...r,
-										trackIndex: layer + i,
-										zIndex: layer + i + 1,
-									})),
+									...stackAnnotations(
+										t.annotationRegions,
+										added.map((r, i) => ({
+											...r,
+											trackIndex: 0,
+											zIndex: layer + i + 1,
+										})),
+									),
 								]);
 								nextLayer.current = Math.max(
 									nextLayer.current,

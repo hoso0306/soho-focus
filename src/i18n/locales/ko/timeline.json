@@ -33,7 +33,8 @@
 	"annotation": {
 		"label": "주석",
 		"image": "이미지",
-		"addAnnotation": "주석 추가 (A)"
+		"addAnnotation": "주석 추가 (A)",
+		"packRows": "줄 합치기"
 	},
 	"audio": {
 		"label": "오디오"

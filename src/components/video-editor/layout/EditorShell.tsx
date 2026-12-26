@@ -284,11 +284,7 @@ export function EditorShell(props: Props) {
 				content: String(regions.filter((r) => r.style.variant === "step").length + 1),
 			}),
 		};
-		ui.timelineRef.current?.addAnnotation(
-			regions.reduce((next, r) => Math.max(next, (r.trackIndex ?? 0) + 1), 0),
-			type,
-			region,
-		);
+		ui.timelineRef.current?.addAnnotation(0, type, region);
 	};
 	const wasImporting = useRef(false);
 	useEffect(() => {

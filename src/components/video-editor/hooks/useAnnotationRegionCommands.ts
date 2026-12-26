@@ -92,6 +92,7 @@ export function useAnnotationRegionCommands({
 				edit(id, { op: "span", ...span, trackIndex }),
 			handleAnnotationDelete: (id: string) => dispatchAnnotation({ op: "delete", id }),
 			handleClearMasks: () => dispatchAnnotation({ op: "clear-masks" }),
+			handlePackAnnotationRows: () => dispatchAnnotation({ op: "pack" }),
 			handleAnnotationContentChange: (
 				id: string,
 				content: string,

@@ -33,7 +33,8 @@
 	"annotation": {
 		"label": "注释",
 		"image": "图片",
-		"addAnnotation": "添加注释 (A)"
+		"addAnnotation": "添加注释 (A)",
+		"packRows": "合并行"
 	},
 	"audio": {
 		"label": "音频"

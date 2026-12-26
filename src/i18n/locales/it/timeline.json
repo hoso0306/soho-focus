@@ -33,7 +33,8 @@
 	"annotation": {
 		"label": "Annotazione",
 		"image": "Immagine",
-		"addAnnotation": "Aggiungi annotazione (A)"
+		"addAnnotation": "Aggiungi annotazione (A)",
+		"packRows": "Compatta righe"
 	},
 	"audio": {
 		"label": "Audio"

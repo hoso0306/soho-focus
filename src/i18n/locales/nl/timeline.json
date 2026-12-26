@@ -33,7 +33,8 @@
 	"annotation": {
 		"label": "Annotatie",
 		"image": "Afbeelding",
-		"addAnnotation": "Annotatie toevoegen (A)"
+		"addAnnotation": "Annotatie toevoegen (A)",
+		"packRows": "Rijen samenvoegen"
 	},
 	"audio": {
 		"label": "Audio"

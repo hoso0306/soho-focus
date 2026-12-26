@@ -33,7 +33,8 @@
 	"annotation": {
 		"label": "Açıklama",
 		"image": "Görsel",
-		"addAnnotation": "Açıklama Ekle (A)"
+		"addAnnotation": "Açıklama Ekle (A)",
+		"packRows": "Satırları sıkıştır"
 	},
 	"audio": {
 		"label": "Ses"

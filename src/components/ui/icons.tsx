@@ -208,6 +208,24 @@ import { VolumeSmallIcon as VolumeSmallLinear } from "@solar-icons/react/linear/
 import { WidgetAddIcon as WidgetAddLinear } from "@solar-icons/react/linear/widget-add";
 import { WindowFrameIcon as WindowFrameLinear } from "@solar-icons/react/linear/window-frame";
 import { MouseIcon as MouseOutline } from "@solar-icons/react/outline/mouse";
+// Two rows merging into one, for packing timeline rows.
+export const Rows = ({ size = 24, weight, mirrored, ...props }: IconProps) => (
+	<svg
+		{...props}
+		width={size}
+		height={size}
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth="1.5"
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		aria-hidden="true"
+	>
+		<path d="M4 4h16M12 7v5m-3-3 3 3 3-3" />
+		<rect x="3" y="15" width="18" height="5" rx="1.5" />
+	</svg>
+);
 export const AlignCenterHorizontal = solar(AlignHorizontalCenterLinear, AlignHorizontalCenterBold);
 export const AlignLeft = solar(AlignLeftLinear, AlignLeftBold);
 export const AlignRight = solar(AlignRightLinear, AlignRightBold);

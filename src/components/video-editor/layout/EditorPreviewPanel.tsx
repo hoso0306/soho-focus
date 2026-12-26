@@ -26,6 +26,7 @@ import {
 	Pause,
 	Play,
 	Plus,
+	Rows,
 	Scissors,
 	SkipBack,
 	SkipForward,
@@ -418,13 +419,8 @@ export function EditorPreviewPanel(props: Props) {
 								onAdd={(type) => {
 									videoPlaybackRef.current?.pause();
 									setIsPlaying(false);
-									const nextTrack = timeline.annotationRegions.reduce(
-										(next, region) =>
-											Math.max(next, (region.trackIndex ?? 0) + 1),
-										0,
-									);
 									timelineRef.current?.addAnnotation(
-										nextTrack,
+										0,
 										type,
 										videoPlaybackRef.current?.getAnnotationPlacement?.() ??
 											undefined,
@@ -576,15 +572,7 @@ export function EditorPreviewPanel(props: Props) {
 							<DropdownMenuItem
 								textValue={annotationLabel}
 								onClick={() => {
-									const nextTrack =
-										timeline.annotationRegions.length > 0
-											? Math.max(
-													...timeline.annotationRegions.map(
-														(region) => region.trackIndex ?? 0,
-													),
-												) + 1
-											: 0;
-									timelineRef.current?.addAnnotation(nextTrack);
+									timelineRef.current?.addAnnotation(0);
 								}}
 							>
 								<TextT
@@ -623,6 +611,17 @@ export function EditorPreviewPanel(props: Props) {
 						title={t("timeline.zoom.addZoom")}
 					>
 						<MagnifyingGlassPlus className="h-4 w-4" />
+					</Button>
+					<Button
+						onClick={() => annotationCommands.handlePackAnnotationRows()}
+						variant="ghost"
+						size="icon"
+						className="h-9 w-9"
+						title={t("timeline.annotation.packRows")}
+						aria-label={t("timeline.annotation.packRows")}
+						disabled={timeline.annotationRegions.length < 2}
+					>
+						<Rows className="h-4 w-4" />
 					</Button>
 					<Button
 						onClick={() => timelineRef.current?.splitClip()}
