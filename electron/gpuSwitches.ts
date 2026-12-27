@@ -58,7 +58,13 @@ export function getGpuSwitches(
 	if (platform === "win32") {
 		// Let Chromium prefer D3D11 when available and honor driver workarounds
 		// when selecting a fallback. An explicit D3D11 request bypasses that choice.
-		return { enableSoftwareWebGl: true, allowWebGlAfterGpuReset: true };
+		return {
+			// Reading cameras through Media Foundation can hang on some PCs, which
+			// also leaves the microphone list empty. DirectShow does not.
+			disableFeatures: ["MediaFoundationVideoCapture"],
+			enableSoftwareWebGl: true,
+			allowWebGlAfterGpuReset: true,
+		};
 	}
 
 	if (platform === "linux") {

@@ -65,6 +65,7 @@ describe("getGpuSwitches", () => {
 
 	it("lets Chromium select ANGLE on Windows while allowing software WebGL", () => {
 		expect(getGpuSwitches("win32", {})).toEqual({
+			disableFeatures: ["MediaFoundationVideoCapture"],
 			enableSoftwareWebGl: true,
 			allowWebGlAfterGpuReset: true,
 		});
