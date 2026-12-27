@@ -16,10 +16,15 @@ export async function bringWindowsWindowForward(windowId: number): Promise<void>
 		'  [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hWnd, int nCmdShow);',
 		'  [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hWnd);',
 		'  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);',
+		'  [DllImport("user32.dll")] public static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);',
 		"}",
 		'"@',
 		"$handle = [IntPtr][Int64]$env:RECORDLY_WINDOW_ID",
 		"if ([RecordlyForegroundWindow]::IsIconic($handle)) { [RecordlyForegroundWindow]::ShowWindowAsync($handle, 9) | Out-Null }",
+		// Windows only lets the last process that sent input change the front window,
+		// so tap Alt first.
+		"[RecordlyForegroundWindow]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)",
+		"[RecordlyForegroundWindow]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)",
 		"[RecordlyForegroundWindow]::SetForegroundWindow($handle) | Out-Null",
 	].join("\n");
 

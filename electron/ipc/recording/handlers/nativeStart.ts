@@ -34,7 +34,14 @@ export function registerNativeStart(context: RecordingHandlerContext) {
 		) => {
 			beginHudCaptureProtection();
 			if (process.platform === "win32") {
-				return await startWindowsCapture(context, source, options);
+				const started = await startWindowsCapture(context, source, options);
+				// Windows may refuse to focus the chosen window after the user clicked
+				// elsewhere. Ask again, then try once more.
+				if (!started.success && started.message?.includes("could not focus")) {
+					await bringSelectedWindowForward(source).catch(() => null);
+					return await startWindowsCapture(context, source, options);
+				}
+				return started;
 			}
 			const visibleWindowBounds = source.id?.startsWith("window:")
 				? await bringSelectedWindowForward(source)
