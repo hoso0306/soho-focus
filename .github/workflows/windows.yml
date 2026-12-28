@@ -50,18 +50,18 @@ jobs:
       - name: Install app dependencies
         run: npx electron-builder install-app-deps
 
+      # PowerShell, not bash: Git's tar reads "D:" as a remote host.
       - name: Build app
-        shell: bash
+        shell: pwsh
         run: |
-          set -e
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
           npm run build:platform-native-helpers
           npx tsc
           npx vite build
           npm run normalize:electron-main-cjs
           npm run smoke:electron-main-cjs
-          npx electron-builder --win nsis --x64 --publish never \
-            '-c.win.artifactName=SOHO-FOCUS-windows-${arch}.${ext}' \
-            '-c.nsis.shortcutName=SOHO FOCUS'
+          npx electron-builder --win nsis --x64 --publish never '-c.win.artifactName=SOHO-FOCUS-windows-${arch}.${ext}' '-c.nsis.shortcutName=SOHO FOCUS'
 
       - name: Show installer size
         shell: bash
