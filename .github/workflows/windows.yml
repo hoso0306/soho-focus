@@ -1,0 +1,77 @@
+name: Build SOHO FOCUS for Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - uses: msys2/setup-msys2@v2
+        id: ffmpeg-msys2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            make
+            diffutils
+            perl
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-nasm
+            mingw-w64-ucrt-x86_64-pkgconf
+
+      - name: Build FFmpeg from pinned source
+        timeout-minutes: 60
+        env:
+          RECORDLY_MSYS2_ROOT: ${{ steps.ffmpeg-msys2.outputs.msys2-location }}
+        run: npm run build:ffmpeg-source
+
+      - name: Remove stale uiohook build output
+        run: if (Test-Path node_modules/uiohook-napi/build) { Remove-Item node_modules/uiohook-napi/build -Recurse -Force }
+
+      - name: Install app dependencies
+        run: npx electron-builder install-app-deps
+
+      - name: Build app
+        shell: bash
+        run: |
+          set -e
+          npm run build:platform-native-helpers
+          npx tsc
+          npx vite build
+          npm run normalize:electron-main-cjs
+          npm run smoke:electron-main-cjs
+          npx electron-builder --win nsis --x64 --publish never \
+            '-c.win.artifactName=SOHO-FOCUS-windows-${arch}.${ext}' \
+            '-c.nsis.shortcutName=SOHO FOCUS'
+
+      - name: Show installer size
+        shell: bash
+        run: ls -lh release/*.exe
+
+      - uses: actions/upload-artifact@v4
+        timeout-minutes: 30
+        with:
+          compression-level: 0
+          name: SOHO-FOCUS-windows
+          path: release/SOHO-FOCUS-windows-x64.exe
+          if-no-files-found: error
+          retention-days: 90
